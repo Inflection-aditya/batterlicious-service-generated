@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Delivery slots
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/delivery-slots/search?slotDate=2025-08-06T03:24:34&startTime=2025-06-17T02:31:56&endTime=2025-03-21T07:30:02&maxOrders=3310&currentOrders=8748&isAvailable=false&slotName=Aut facere neque.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery slots records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

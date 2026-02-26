@@ -1,0 +1,67 @@
+
+meta {
+  name: Update Wallet transactions
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/wallet-transactions/{{WALLET_TRANSACTIONS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UserWalletsId": "{{USER_WALLETS_ID}}",
+    "OrderId": "{{ORDER_ID}}",
+    "TransactionType": "debit",
+    "Amount": 9478.348,
+    "Description": "debitis autem",
+    "ReferenceOrderId": "{{REFERENCE_ORDER_ID}}",
+    "PaymentMethod": "upi",
+    "TransactionStatus": "failed"
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Wallet transactions updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UserWalletsId');
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('TransactionType');
+        expect(jsonRes.Data).to.have.property('Amount');
+        expect(jsonRes.Data).to.have.property('Description');
+        expect(jsonRes.Data).to.have.property('ReferenceOrderId');
+        expect(jsonRes.Data).to.have.property('PaymentMethod');
+        expect(jsonRes.Data).to.have.property('TransactionStatus');
+
+        expect(jsonRes.Data.UserWalletsId).equals('{{USER_WALLETS_ID}}');
+        expect(jsonRes.Data.OrderId).equals('{{ORDER_ID}}');
+        expect(jsonRes.Data.TransactionType).equals("debit");
+        expect(jsonRes.Data.Amount).equals(9478.348);
+        expect(jsonRes.Data.Description).equals("debitis autem");
+        expect(jsonRes.Data.PaymentMethod).equals("upi");
+        expect(jsonRes.Data.TransactionStatus).equals("failed");
+
+    });
+    
+}

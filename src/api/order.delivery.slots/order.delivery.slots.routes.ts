@@ -1,0 +1,23 @@
+import express from 'express';
+import {
+    OrderDeliverySlotsController
+} from './order.delivery.slots.controller';
+import { auth } from '../../auth/auth.handler';
+import { OrderDeliverySlotsAuth } from './order.delivery.slots.auth';
+
+///////////////////////////////////////////////////////////////////////////////////
+
+export const register = (app: express.Application): void => {
+
+    const router = express.Router();
+    const controller = new OrderDeliverySlotsController();
+
+    // Use the new auth() middleware pattern
+    router.post('/', ...auth(OrderDeliverySlotsAuth.create), controller.create);
+    router.get('/search', ...auth(OrderDeliverySlotsAuth.search), controller.search);
+    router.get('/:id', ...auth(OrderDeliverySlotsAuth.getById), controller.getById);
+    router.put('/:id', ...auth(OrderDeliverySlotsAuth.update), controller.update);
+    router.delete('/:id', ...auth(OrderDeliverySlotsAuth.delete), controller.delete);
+
+    app.use('/api/v1/order-delivery-slots', router);
+};

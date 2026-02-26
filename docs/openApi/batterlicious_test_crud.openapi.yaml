@@ -1,0 +1,5926 @@
+openapi: 3.0.1
+info:
+  title: Batterlicious service
+  version: 1.0
+  description: Auto-generated API documentation.
+paths:
+  /users-addresses:
+    post:
+      summary: Create
+      description: Creates a new Users address object.
+      tags:
+      - users-addresses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                AddressType:
+                  type: string
+                  description: ''
+                AddressLine1:
+                  type: string
+                  description: ''
+                City:
+                  type: string
+                  description: ''
+                PostalCode:
+                  type: string
+                  description: ''
+                IsDefault:
+                  type: number
+                  description: ''
+                AddressLine2:
+                  type: string
+                  description: ''
+                State:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "AddressType": "work",
+                "AddressLine1": "09680 Lindgren Hollow, Bernadineborough, Bahamas",
+                "City": "Aftonland",
+                "PostalCode": "Delectus odit iure.",
+                "IsDefault": true,
+                "AddressLine2": "800 Britney Walk, Herminiafurt, Venezuela",
+                "State": "South Carolina"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Users address object by ID.
+      tags:
+      - users-addresses
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  AddressType:
+                    type: string
+                    description: ''
+                  AddressLine1:
+                    type: string
+                    description: ''
+                  City:
+                    type: string
+                    description: ''
+                  PostalCode:
+                    type: string
+                    description: ''
+                  IsDefault:
+                    type: number
+                    description: ''
+                  AddressLine2:
+                    type: string
+                    description: ''
+                  State:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /users-addresses?addressLine1=Omnis enim commodi nemo perferendis assumenda.&city=nihil&postalCode=ullam&isDefault=False&addressLine2=Quas delectus minima.&state=sit:
+    get:
+      summary: Search
+      description: Searches for Users address objects based on dynamic search criteria.
+      tags:
+      - users-addresses
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  AddressType:
+                    type: string
+                    description: ''
+                  AddressLine1:
+                    type: string
+                    description: ''
+                  City:
+                    type: string
+                    description: ''
+                  PostalCode:
+                    type: string
+                    description: ''
+                  IsDefault:
+                    type: number
+                    description: ''
+                  AddressLine2:
+                    type: string
+                    description: ''
+                  State:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: addressLine1
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Quibusdam ad est autem nesciunt aperiam quo.
+        description: Filter by AddressLine1 (LongString) (use exact match or partial match)
+      - name: city
+        in: query
+        required: false
+        schema:
+          type: string
+          example: voluptatem
+        description: Filter by City (String) (use exact match or partial match)
+      - name: postalCode
+        in: query
+        required: false
+        schema:
+          type: string
+          example: nobis
+        description: Filter by PostalCode (String) (use exact match or partial match)
+      - name: isDefault
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsDefault (Boolean) (accepted values: 'true' or 'false')"
+      - name: addressLine2
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Omnis veniam a iste.
+        description: Filter by AddressLine2 (LongString) (use exact match or partial match)
+      - name: state
+        in: query
+        required: false
+        schema:
+          type: string
+          example: sit
+        description: Filter by State (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /users-addresses/{{USERS_ADDRESS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Users address object.
+      tags:
+      - users-addresses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                AddressType:
+                  type: string
+                  description: ''
+                AddressLine1:
+                  type: string
+                  description: ''
+                City:
+                  type: string
+                  description: ''
+                PostalCode:
+                  type: string
+                  description: ''
+                IsDefault:
+                  type: number
+                  description: ''
+                AddressLine2:
+                  type: string
+                  description: ''
+                State:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "AddressType": "work",
+                "AddressLine1": "33939 Ferry Roads, West Lavonhaven, Saint Helena",
+                "City": "Jasenhaven",
+                "PostalCode": "Perspiciatis asperiores molestiae.",
+                "IsDefault": false,
+                "AddressLine2": "1438 Fadel Creek, Lake Jeanne, Bouvet Island (Bouvetoya)",
+                "State": "Nevada"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Users address object.
+      tags:
+      - users-addresses
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /product-categories:
+    post:
+      summary: Create
+      description: Creates a new Product categories object.
+      tags:
+      - product-categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                CategoryName:
+                  type: string
+                  description: ''
+                CategoryImage:
+                  type: string
+                  description: ''
+                IsActive:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "CategoryName": "Sandra Satterfield",
+                "CategoryImage": "Voluptatem voluptatem at deleniti soluta. Quis perspiciatis consequatur asperiores sed repellat. Eaque nam similique nobis amet ut et temporibus. Eligendi autem non ut voluptatem ut qui. Consequatur omnis quos nemo quas. Explicabo dolorum necessitatibus tenetur.",
+                "IsActive": false
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Product categories object by ID.
+      tags:
+      - product-categories
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  CategoryName:
+                    type: string
+                    description: ''
+                  CategoryImage:
+                    type: string
+                    description: ''
+                  IsActive:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /product-categories?categoryName=Rerum est ut praesentium quidem est quis.&categoryImage=Aut beatae quia illum.&isActive=False:
+    get:
+      summary: Search
+      description: Searches for Product categories objects based on dynamic search criteria.
+      tags:
+      - product-categories
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  CategoryName:
+                    type: string
+                    description: ''
+                  CategoryImage:
+                    type: string
+                    description: ''
+                  IsActive:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: categoryName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Optio quas assumenda accusantium est vel.
+        description: Filter by CategoryName (LongString) (use exact match or partial match)
+      - name: categoryImage
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Sed voluptatem qui omnis dolor unde alias alias delectus.
+        description: Filter by CategoryImage (LongString) (use exact match or partial match)
+      - name: isActive
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsActive (Boolean) (accepted values: 'true' or 'false')"
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /product-categories/{{PRODUCT_CATEGORIES_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Product categories object.
+      tags:
+      - product-categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                CategoryName:
+                  type: string
+                  description: ''
+                CategoryImage:
+                  type: string
+                  description: ''
+                IsActive:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "CategoryName": "Steve Welch",
+                "CategoryImage": "Debitis quia assumenda. Assumenda omnis commodi ut incidunt quae blanditiis autem doloribus. Ratione sed laborum nulla et cum ut. Eum ex repellat consequuntur asperiores non minima autem maiores et. Ullam ipsam consequatur reprehenderit ad qui exercitationem.",
+                "IsActive": true
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Product categories object.
+      tags:
+      - product-categories
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /products:
+    post:
+      summary: Create
+      description: Creates a new Products object.
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ProductName:
+                  type: string
+                  description: ''
+                ProductDescription:
+                  type: string
+                  description: ''
+                ProductImage:
+                  type: string
+                  description: ''
+                Price:
+                  type: number
+                  description: ''
+                IsAvailable:
+                  type: number
+                  description: ''
+                ProductType:
+                  type: string
+                  description: ''
+                Quantity:
+                  type: number
+                  description: ''
+                Weight:
+                  type: number
+                  description: ''
+                FinalPrice:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "ProductName": "Shawna Orn",
+                "ProductDescription": "aut nobis illo omnis placeat",
+                "ProductImage": "Sit saepe voluptas animi at impedit ea similique. Dolor rerum quis quis animi. Aut et doloribus sapiente iure accusamus necessitatibus pariatur rerum laborum.",
+                "Price": 8960.55,
+                "IsAvailable": false,
+                "ProductType": "Ducimus eum dolores.",
+                "Quantity": 5123,
+                "Weight": 5738.166,
+                "FinalPrice": 3332.6292
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Products object by ID.
+      tags:
+      - products
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ProductName:
+                    type: string
+                    description: ''
+                  ProductDescription:
+                    type: string
+                    description: ''
+                  ProductImage:
+                    type: string
+                    description: ''
+                  Price:
+                    type: number
+                    description: ''
+                  IsAvailable:
+                    type: number
+                    description: ''
+                  ProductType:
+                    type: string
+                    description: ''
+                  Quantity:
+                    type: number
+                    description: ''
+                  Weight:
+                    type: number
+                    description: ''
+                  FinalPrice:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /products?productName=consequatur&productDescription=aut&productImage=Culpa molestias suscipit eveniet itaque.&price=11.725401762082344&isAvailable=False&productType=labore&quantity=49&weight=74.08704347714708&finalPrice=42.74924416646766:
+    get:
+      summary: Search
+      description: Searches for Products objects based on dynamic search criteria.
+      tags:
+      - products
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ProductName:
+                    type: string
+                    description: ''
+                  ProductDescription:
+                    type: string
+                    description: ''
+                  ProductImage:
+                    type: string
+                    description: ''
+                  Price:
+                    type: number
+                    description: ''
+                  IsAvailable:
+                    type: number
+                    description: ''
+                  ProductType:
+                    type: string
+                    description: ''
+                  Quantity:
+                    type: number
+                    description: ''
+                  Weight:
+                    type: number
+                    description: ''
+                  FinalPrice:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: productName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: labore
+        description: Filter by ProductName (String) (use exact match or partial match)
+      - name: productDescription
+        in: query
+        required: false
+        schema:
+          type: string
+          example: porro
+        description: Filter by ProductDescription (String) (use exact match or partial match)
+      - name: productImage
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Molestiae similique architecto quas officiis et qui sed.
+        description: Filter by ProductImage (LongString) (use exact match or partial match)
+      - name: price
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 73.3125927578233
+        description: Filter by Price (Float) (use operators like gt, lt, eq)
+      - name: isAvailable
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsAvailable (Boolean) (accepted values: 'true' or 'false')"
+      - name: productType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: velit
+        description: Filter by ProductType (String) (use exact match or partial match)
+      - name: quantity
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 17
+        description: Filter by Quantity (Integer) (use operators like gt, lt, eq)
+      - name: weight
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 79.55219355802797
+        description: Filter by Weight (Float) (use operators like gt, lt, eq)
+      - name: finalPrice
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 59.217587523523285
+        description: Filter by FinalPrice (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /products/{{PRODUCTS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Products object.
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ProductName:
+                  type: string
+                  description: ''
+                ProductDescription:
+                  type: string
+                  description: ''
+                ProductImage:
+                  type: string
+                  description: ''
+                Price:
+                  type: number
+                  description: ''
+                IsAvailable:
+                  type: number
+                  description: ''
+                ProductType:
+                  type: string
+                  description: ''
+                Quantity:
+                  type: number
+                  description: ''
+                Weight:
+                  type: number
+                  description: ''
+                FinalPrice:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "ProductName": "Abel Koch",
+                "ProductDescription": "qui saepe corporis tempora id ex",
+                "ProductImage": "Voluptatem non esse sed inventore. Libero est ut laudantium. Velit nihil ea rerum.",
+                "Price": 3422.9758,
+                "IsAvailable": true,
+                "ProductType": "Quas qui qui.",
+                "Quantity": 5630,
+                "Weight": 8197.323,
+                "FinalPrice": 927.95605
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Products object.
+      tags:
+      - products
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /shoppingcarts:
+    post:
+      summary: Create
+      description: Creates a new Shoppingcart object.
+      tags:
+      - shoppingcarts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                Quantity:
+                  type: number
+                  description: ''
+                UnitPrice:
+                  type: number
+                  description: ''
+                SpecialInstructions:
+                  type: string
+                  description: ''
+                AddedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "Quantity": 81,
+                "UnitPrice": 6347.697,
+                "SpecialInstructions": "Ex quisquam aliquid.",
+                "AddedAt": "2025-05-29T16:27:29"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Shoppingcart object by ID.
+      tags:
+      - shoppingcarts
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  Quantity:
+                    type: number
+                    description: ''
+                  UnitPrice:
+                    type: number
+                    description: ''
+                  SpecialInstructions:
+                    type: string
+                    description: ''
+                  AddedAt:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /shoppingcarts?quantity=21&unitPrice=36.781546822901745&specialInstructions=non:
+    get:
+      summary: Search
+      description: Searches for Shoppingcart objects based on dynamic search criteria.
+      tags:
+      - shoppingcarts
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  Quantity:
+                    type: number
+                    description: ''
+                  UnitPrice:
+                    type: number
+                    description: ''
+                  SpecialInstructions:
+                    type: string
+                    description: ''
+                  AddedAt:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: quantity
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 34
+        description: Filter by Quantity (Integer) (use operators like gt, lt, eq)
+      - name: unitPrice
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 9.13012865035434
+        description: Filter by UnitPrice (Float) (use operators like gt, lt, eq)
+      - name: specialInstructions
+        in: query
+        required: false
+        schema:
+          type: string
+          example: iste
+        description: Filter by SpecialInstructions (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /shoppingcarts/{{SHOPPINGCART_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Shoppingcart object.
+      tags:
+      - shoppingcarts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                Quantity:
+                  type: number
+                  description: ''
+                UnitPrice:
+                  type: number
+                  description: ''
+                SpecialInstructions:
+                  type: string
+                  description: ''
+                AddedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "Quantity": 2175,
+                "UnitPrice": 7490.397,
+                "SpecialInstructions": "Quam nihil sunt.",
+                "AddedAt": "2026-02-11T07:44:00"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Shoppingcart object.
+      tags:
+      - shoppingcarts
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /orders:
+    post:
+      summary: Create
+      description: Creates a new Order object.
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                OrderNumber:
+                  type: string
+                  description: ''
+                DeliveryAddressId:
+                  type: string
+                  description: ''
+                OrderStatus:
+                  type: string
+                  description: ''
+                PaymentMethod:
+                  type: string
+                  description: ''
+                DeliveryCharges:
+                  type: number
+                  description: ''
+                TotalAmount:
+                  type: number
+                  description: ''
+                PaymentStatus:
+                  type: string
+                  description: ''
+                TaxAmount:
+                  type: number
+                  description: ''
+                DiscountAmount:
+                  type: number
+                  description: ''
+                SubTotal:
+                  type: number
+                  description: ''
+                EstimateddeliveryTime:
+                  type: string
+                  description: ''
+                ActualDeliveryTime:
+                  type: string
+                  description: ''
+                CancellationReason:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "OrderNumber": "Assumenda nam odio.",
+                "DeliveryAddressId": "{{DELIVERY_ADDRESS_ID}}",
+                "OrderStatus": "Pending",
+                "PaymentMethod": "upi",
+                "DeliveryCharges": 3552.5461,
+                "TotalAmount": 8843.031,
+                "PaymentStatus": "paid",
+                "TaxAmount": 3876.7803,
+                "DiscountAmount": 1571.1449,
+                "SubTotal": 2740.323,
+                "EstimateddeliveryTime": "2025-04-03T01:50:39",
+                "ActualDeliveryTime": "2025-12-22T15:09:08",
+                "CancellationReason": "Facere voluptatem quod."
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Order object by ID.
+      tags:
+      - orders
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  OrderNumber:
+                    type: string
+                    description: ''
+                  DeliveryAddressId:
+                    type: string
+                    description: ''
+                  OrderStatus:
+                    type: string
+                    description: ''
+                  PaymentMethod:
+                    type: string
+                    description: ''
+                  DeliveryCharges:
+                    type: number
+                    description: ''
+                  TotalAmount:
+                    type: number
+                    description: ''
+                  PaymentStatus:
+                    type: string
+                    description: ''
+                  TaxAmount:
+                    type: number
+                    description: ''
+                  DiscountAmount:
+                    type: number
+                    description: ''
+                  SubTotal:
+                    type: number
+                    description: ''
+                  EstimateddeliveryTime:
+                    type: string
+                    description: ''
+                  ActualDeliveryTime:
+                    type: string
+                    description: ''
+                  CancellationReason:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /orders?orderNumber=enim&deliveryCharges=13.806880769777408&totalAmount=29.293230832667383&taxAmount=8.712552760933933&discountAmount=43.90670334520132&subTotal=17.961141269346292&cancellationReason=qui:
+    get:
+      summary: Search
+      description: Searches for Order objects based on dynamic search criteria.
+      tags:
+      - orders
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  OrderNumber:
+                    type: string
+                    description: ''
+                  DeliveryAddressId:
+                    type: string
+                    description: ''
+                  OrderStatus:
+                    type: string
+                    description: ''
+                  PaymentMethod:
+                    type: string
+                    description: ''
+                  DeliveryCharges:
+                    type: number
+                    description: ''
+                  TotalAmount:
+                    type: number
+                    description: ''
+                  PaymentStatus:
+                    type: string
+                    description: ''
+                  TaxAmount:
+                    type: number
+                    description: ''
+                  DiscountAmount:
+                    type: number
+                    description: ''
+                  SubTotal:
+                    type: number
+                    description: ''
+                  EstimateddeliveryTime:
+                    type: string
+                    description: ''
+                  ActualDeliveryTime:
+                    type: string
+                    description: ''
+                  CancellationReason:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: orderNumber
+        in: query
+        required: false
+        schema:
+          type: string
+          example: aut
+        description: Filter by OrderNumber (String) (use exact match or partial match)
+      - name: deliveryCharges
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 21.955473329730523
+        description: Filter by DeliveryCharges (Float) (use operators like gt, lt, eq)
+      - name: totalAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 15.423123298438057
+        description: Filter by TotalAmount (Float) (use operators like gt, lt, eq)
+      - name: taxAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 23.75584714230613
+        description: Filter by TaxAmount (Float) (use operators like gt, lt, eq)
+      - name: discountAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 30.652576615385406
+        description: Filter by DiscountAmount (Float) (use operators like gt, lt, eq)
+      - name: subTotal
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 16.213769832213774
+        description: Filter by SubTotal (Float) (use operators like gt, lt, eq)
+      - name: cancellationReason
+        in: query
+        required: false
+        schema:
+          type: string
+          example: neque
+        description: Filter by CancellationReason (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /orders/{{ORDER_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Order object.
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                OrderNumber:
+                  type: string
+                  description: ''
+                DeliveryAddressId:
+                  type: string
+                  description: ''
+                OrderStatus:
+                  type: string
+                  description: ''
+                PaymentMethod:
+                  type: string
+                  description: ''
+                DeliveryCharges:
+                  type: number
+                  description: ''
+                TotalAmount:
+                  type: number
+                  description: ''
+                PaymentStatus:
+                  type: string
+                  description: ''
+                TaxAmount:
+                  type: number
+                  description: ''
+                DiscountAmount:
+                  type: number
+                  description: ''
+                SubTotal:
+                  type: number
+                  description: ''
+                EstimateddeliveryTime:
+                  type: string
+                  description: ''
+                ActualDeliveryTime:
+                  type: string
+                  description: ''
+                CancellationReason:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "OrderNumber": "Sed possimus nobis.",
+                "DeliveryAddressId": "{{DELIVERY_ADDRESS_ID}}",
+                "OrderStatus": "Outfordelivery",
+                "PaymentMethod": "wallet",
+                "DeliveryCharges": 5608.89,
+                "TotalAmount": 416.71866,
+                "PaymentStatus": "pending",
+                "TaxAmount": 7751.5864,
+                "DiscountAmount": 7183.959,
+                "SubTotal": 6122.437,
+                "EstimateddeliveryTime": "2025-10-14T14:33:26",
+                "ActualDeliveryTime": "2025-07-24T22:31:56",
+                "CancellationReason": "Quia soluta deserunt."
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Order object.
+      tags:
+      - orders
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /order-items:
+    post:
+      summary: Create
+      description: Creates a new Order items object.
+      tags:
+      - order-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Quantity:
+                  type: number
+                  description: ''
+                UnitPrice:
+                  type: number
+                  description: ''
+                TotalPrice:
+                  type: number
+                  description: ''
+                ItemName:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Quantity": 6760,
+                "UnitPrice": 8586.803,
+                "TotalPrice": 3076.7913,
+                "ItemName": "Doris Pfannerstill"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Order items object by ID.
+      tags:
+      - order-items
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Quantity:
+                    type: number
+                    description: ''
+                  UnitPrice:
+                    type: number
+                    description: ''
+                  TotalPrice:
+                    type: number
+                    description: ''
+                  ItemName:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-items?quantity=36&unitPrice=13.824738345694376&totalPrice=43.38382989269465&itemName=ducimus:
+    get:
+      summary: Search
+      description: Searches for Order items objects based on dynamic search criteria.
+      tags:
+      - order-items
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Quantity:
+                    type: number
+                    description: ''
+                  UnitPrice:
+                    type: number
+                    description: ''
+                  TotalPrice:
+                    type: number
+                    description: ''
+                  ItemName:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: quantity
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 34
+        description: Filter by Quantity (Integer) (use operators like gt, lt, eq)
+      - name: unitPrice
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 29.236196045652452
+        description: Filter by UnitPrice (Float) (use operators like gt, lt, eq)
+      - name: totalPrice
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 81.60799123026626
+        description: Filter by TotalPrice (Float) (use operators like gt, lt, eq)
+      - name: itemName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: in
+        description: Filter by ItemName (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-items/{{ORDER_ITEMS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Order items object.
+      tags:
+      - order-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Quantity:
+                  type: number
+                  description: ''
+                UnitPrice:
+                  type: number
+                  description: ''
+                TotalPrice:
+                  type: number
+                  description: ''
+                ItemName:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Quantity": 7467,
+                "UnitPrice": 3556.1033,
+                "TotalPrice": 373.5516,
+                "ItemName": "Julia Steuber"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Order items object.
+      tags:
+      - order-items
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /user-subscriptions:
+    post:
+      summary: Create
+      description: Creates a new User subscription object.
+      tags:
+      - user-subscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                DeliveryTime:
+                  type: string
+                  description: ''
+                Status:
+                  type: string
+                  description: ''
+                StartDate:
+                  type: string
+                  description: ''
+                EndDate:
+                  type: string
+                  description: ''
+                SubscriptionName:
+                  type: string
+                  description: ''
+                TotalAmount:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "DeliveryTime": "2025-03-13T03:50:12",
+                "Status": "cancelled",
+                "StartDate": "2026-03-04",
+                "EndDate": "2026-03-20",
+                "SubscriptionName": "Jesse Friesen",
+                "TotalAmount": 970.93774
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a User subscription object by ID.
+      tags:
+      - user-subscriptions
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  DeliveryTime:
+                    type: string
+                    description: ''
+                  Status:
+                    type: string
+                    description: ''
+                  StartDate:
+                    type: string
+                    description: ''
+                  EndDate:
+                    type: string
+                    description: ''
+                  SubscriptionName:
+                    type: string
+                    description: ''
+                  TotalAmount:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-subscriptions?endDate=doloribus&subscriptionName=et&totalAmount=85.73187063421163:
+    get:
+      summary: Search
+      description: Searches for User subscription objects based on dynamic search criteria.
+      tags:
+      - user-subscriptions
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  DeliveryTime:
+                    type: string
+                    description: ''
+                  Status:
+                    type: string
+                    description: ''
+                  StartDate:
+                    type: string
+                    description: ''
+                  EndDate:
+                    type: string
+                    description: ''
+                  SubscriptionName:
+                    type: string
+                    description: ''
+                  TotalAmount:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: endDate
+        in: query
+        required: false
+        schema:
+          type: string
+          example: omnis
+        description: Filter by EndDate (String) (use exact match or partial match)
+      - name: subscriptionName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: et
+        description: Filter by SubscriptionName (String) (use exact match or partial match)
+      - name: totalAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 34.924354255523525
+        description: Filter by TotalAmount (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-subscriptions/{{USER_SUBSCRIPTION_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing User subscription object.
+      tags:
+      - user-subscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                DeliveryTime:
+                  type: string
+                  description: ''
+                Status:
+                  type: string
+                  description: ''
+                StartDate:
+                  type: string
+                  description: ''
+                EndDate:
+                  type: string
+                  description: ''
+                SubscriptionName:
+                  type: string
+                  description: ''
+                TotalAmount:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "DeliveryTime": "2026-02-19T09:01:06",
+                "Status": "paused",
+                "StartDate": "2026-02-28",
+                "EndDate": "2026-03-05",
+                "SubscriptionName": "Adrienne Beatty",
+                "TotalAmount": 281.60806
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing User subscription object.
+      tags:
+      - user-subscriptions
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /user-wallets:
+    post:
+      summary: Create
+      description: Creates a new User wallets object.
+      tags:
+      - user-wallets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                Balance:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "Balance": 4149.7207
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a User wallets object by ID.
+      tags:
+      - user-wallets
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  Balance:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-wallets?balance=41.19849136147058:
+    get:
+      summary: Search
+      description: Searches for User wallets objects based on dynamic search criteria.
+      tags:
+      - user-wallets
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  Balance:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: balance
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 10.58118659986329
+        description: Filter by Balance (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-wallets/{{USER_WALLETS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing User wallets object.
+      tags:
+      - user-wallets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                Balance:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "Balance": 330.32843
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing User wallets object.
+      tags:
+      - user-wallets
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /wallet-transactions:
+    post:
+      summary: Create
+      description: Creates a new Wallet transactions object.
+      tags:
+      - wallet-transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                TransactionType:
+                  type: string
+                  description: ''
+                Amount:
+                  type: number
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                ReferenceOrderId:
+                  type: string
+                  description: ''
+                PaymentMethod:
+                  type: string
+                  description: ''
+                TransactionStatus:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "TransactionType": "debit",
+                "Amount": 5147.812,
+                "Description": "magnam assumenda ea distinctio quam",
+                "ReferenceOrderId": "{{REFERENCE_ORDER_ID}}",
+                "PaymentMethod": "cash",
+                "TransactionStatus": "paid"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Wallet transactions object by ID.
+      tags:
+      - wallet-transactions
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  TransactionType:
+                    type: string
+                    description: ''
+                  Amount:
+                    type: number
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  ReferenceOrderId:
+                    type: string
+                    description: ''
+                  PaymentMethod:
+                    type: string
+                    description: ''
+                  TransactionStatus:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /wallet-transactions?amount=0.9945549033949397&description=Odio deserunt quidem enim possimus non vel iusto.&referenceOrderId=quo:
+    get:
+      summary: Search
+      description: Searches for Wallet transactions objects based on dynamic search criteria.
+      tags:
+      - wallet-transactions
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  TransactionType:
+                    type: string
+                    description: ''
+                  Amount:
+                    type: number
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  ReferenceOrderId:
+                    type: string
+                    description: ''
+                  PaymentMethod:
+                    type: string
+                    description: ''
+                  TransactionStatus:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: amount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 17.654120453821776
+        description: Filter by Amount (Float) (use operators like gt, lt, eq)
+      - name: description
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Magnam et voluptas repellat.
+        description: Filter by Description (LongString) (use exact match or partial match)
+      - name: referenceOrderId
+        in: query
+        required: false
+        schema:
+          type: string
+          example: voluptatem
+        description: Filter by ReferenceOrderId (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /wallet-transactions/{{WALLET_TRANSACTIONS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Wallet transactions object.
+      tags:
+      - wallet-transactions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                TransactionType:
+                  type: string
+                  description: ''
+                Amount:
+                  type: number
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                ReferenceOrderId:
+                  type: string
+                  description: ''
+                PaymentMethod:
+                  type: string
+                  description: ''
+                TransactionStatus:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "TransactionType": "credit",
+                "Amount": 5282.5356,
+                "Description": "nulla nam quae magnam aut soluta",
+                "ReferenceOrderId": "{{REFERENCE_ORDER_ID}}",
+                "PaymentMethod": "card",
+                "TransactionStatus": "refunded"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Wallet transactions object.
+      tags:
+      - wallet-transactions
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /delivery-slots:
+    post:
+      summary: Create
+      description: Creates a new Delivery slots object.
+      tags:
+      - delivery-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SlotDate:
+                  type: string
+                  description: ''
+                StartTime:
+                  type: string
+                  description: ''
+                EndTime:
+                  type: string
+                  description: ''
+                MaxOrders:
+                  type: number
+                  description: ''
+                CurrentOrders:
+                  type: number
+                  description: ''
+                IsAvailable:
+                  type: number
+                  description: ''
+                SlotName:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "SlotDate": "2025-08-31T17:19:33",
+                "StartTime": "2025-03-22T20:27:04",
+                "EndTime": "2025-06-29T05:48:46",
+                "MaxOrders": 5479,
+                "CurrentOrders": 2010,
+                "IsAvailable": false,
+                "SlotName": "Alberto Raynor"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Delivery slots object by ID.
+      tags:
+      - delivery-slots
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  SlotDate:
+                    type: string
+                    description: ''
+                  StartTime:
+                    type: string
+                    description: ''
+                  EndTime:
+                    type: string
+                    description: ''
+                  MaxOrders:
+                    type: number
+                    description: ''
+                  CurrentOrders:
+                    type: number
+                    description: ''
+                  IsAvailable:
+                    type: number
+                    description: ''
+                  SlotName:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-slots?maxOrders=82&currentOrders=84&isAvailable=True&slotName=ipsa:
+    get:
+      summary: Search
+      description: Searches for Delivery slots objects based on dynamic search criteria.
+      tags:
+      - delivery-slots
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  SlotDate:
+                    type: string
+                    description: ''
+                  StartTime:
+                    type: string
+                    description: ''
+                  EndTime:
+                    type: string
+                    description: ''
+                  MaxOrders:
+                    type: number
+                    description: ''
+                  CurrentOrders:
+                    type: number
+                    description: ''
+                  IsAvailable:
+                    type: number
+                    description: ''
+                  SlotName:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: maxOrders
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 22
+        description: Filter by MaxOrders (Integer) (use operators like gt, lt, eq)
+      - name: currentOrders
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 46
+        description: Filter by CurrentOrders (Integer) (use operators like gt, lt, eq)
+      - name: isAvailable
+        in: query
+        required: false
+        schema:
+          type: number
+          example: false
+        description: "Filter by IsAvailable (Boolean) (accepted values: 'true' or 'false')"
+      - name: slotName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: vel
+        description: Filter by SlotName (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-slots/{{DELIVERY_SLOTS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Delivery slots object.
+      tags:
+      - delivery-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                SlotDate:
+                  type: string
+                  description: ''
+                StartTime:
+                  type: string
+                  description: ''
+                EndTime:
+                  type: string
+                  description: ''
+                MaxOrders:
+                  type: number
+                  description: ''
+                CurrentOrders:
+                  type: number
+                  description: ''
+                IsAvailable:
+                  type: number
+                  description: ''
+                SlotName:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "SlotDate": "2025-03-02T06:22:54",
+                "StartTime": "2026-02-13T06:31:23",
+                "EndTime": "2025-09-11T09:17:39",
+                "MaxOrders": 4743,
+                "CurrentOrders": 4363,
+                "IsAvailable": false,
+                "SlotName": "Tomas VonRueden"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Delivery slots object.
+      tags:
+      - delivery-slots
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /order-delivery-slots:
+    post:
+      summary: Create
+      description: Creates a new Order delivery slots object.
+      tags:
+      - order-delivery-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BookedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "BookedAt": "2025-11-21T10:44:58"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Order delivery slots object by ID.
+      tags:
+      - order-delivery-slots
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  BookedAt:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-delivery-slots?:
+    get:
+      summary: Search
+      description: Searches for Order delivery slots objects based on dynamic search criteria.
+      tags:
+      - order-delivery-slots
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  BookedAt:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-delivery-slots/{{ORDER_DELIVERY_SLOTS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Order delivery slots object.
+      tags:
+      - order-delivery-slots
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BookedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "BookedAt": "2025-03-20T06:51:02"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Order delivery slots object.
+      tags:
+      - order-delivery-slots
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /user-notifications:
+    post:
+      summary: Create
+      description: Creates a new User notification object.
+      tags:
+      - user-notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                NotificationType:
+                  type: string
+                  description: ''
+                Title:
+                  type: string
+                  description: ''
+                Message:
+                  type: string
+                  description: ''
+                IsRead:
+                  type: number
+                  description: ''
+                IsPushSent:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "NotificationType": "general",
+                "Title": "Ratione aut ea.",
+                "Message": "Laudantium laudantium impedit.",
+                "IsRead": true,
+                "IsPushSent": false
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a User notification object by ID.
+      tags:
+      - user-notifications
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  NotificationType:
+                    type: string
+                    description: ''
+                  Title:
+                    type: string
+                    description: ''
+                  Message:
+                    type: string
+                    description: ''
+                  IsRead:
+                    type: number
+                    description: ''
+                  IsPushSent:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-notifications?title=temporibus&message=voluptas&isRead=False&isPushSent=True:
+    get:
+      summary: Search
+      description: Searches for User notification objects based on dynamic search criteria.
+      tags:
+      - user-notifications
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  NotificationType:
+                    type: string
+                    description: ''
+                  Title:
+                    type: string
+                    description: ''
+                  Message:
+                    type: string
+                    description: ''
+                  IsRead:
+                    type: number
+                    description: ''
+                  IsPushSent:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: title
+        in: query
+        required: false
+        schema:
+          type: string
+          example: tenetur
+        description: Filter by Title (String) (use exact match or partial match)
+      - name: message
+        in: query
+        required: false
+        schema:
+          type: string
+          example: at
+        description: Filter by Message (String) (use exact match or partial match)
+      - name: isRead
+        in: query
+        required: false
+        schema:
+          type: number
+          example: false
+        description: "Filter by IsRead (Boolean) (accepted values: 'true' or 'false')"
+      - name: isPushSent
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsPushSent (Boolean) (accepted values: 'true' or 'false')"
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-notifications/{{USER_NOTIFICATION_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing User notification object.
+      tags:
+      - user-notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                NotificationType:
+                  type: string
+                  description: ''
+                Title:
+                  type: string
+                  description: ''
+                Message:
+                  type: string
+                  description: ''
+                IsRead:
+                  type: number
+                  description: ''
+                IsPushSent:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "NotificationType": "general",
+                "Title": "Atque ratione id.",
+                "Message": "Rerum suscipit consectetur.",
+                "IsRead": false,
+                "IsPushSent": true
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing User notification object.
+      tags:
+      - user-notifications
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /payment-methods:
+    post:
+      summary: Create
+      description: Creates a new Payment methods object.
+      tags:
+      - payment-methods
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                MethodType:
+                  type: string
+                  description: ''
+                MethodName:
+                  type: string
+                  description: ''
+                IsDefualt:
+                  type: number
+                  description: ''
+                IsActive:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "MethodType": "wallet",
+                "MethodName": "Kay Prohaska",
+                "IsDefualt": true,
+                "IsActive": false
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Payment methods object by ID.
+      tags:
+      - payment-methods
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  MethodType:
+                    type: string
+                    description: ''
+                  MethodName:
+                    type: string
+                    description: ''
+                  IsDefualt:
+                    type: number
+                    description: ''
+                  IsActive:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /payment-methods?methodName=vitae&isDefualt=False&isActive=True:
+    get:
+      summary: Search
+      description: Searches for Payment methods objects based on dynamic search criteria.
+      tags:
+      - payment-methods
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  MethodType:
+                    type: string
+                    description: ''
+                  MethodName:
+                    type: string
+                    description: ''
+                  IsDefualt:
+                    type: number
+                    description: ''
+                  IsActive:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: methodName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: corporis
+        description: Filter by MethodName (String) (use exact match or partial match)
+      - name: isDefualt
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsDefualt (Boolean) (accepted values: 'true' or 'false')"
+      - name: isActive
+        in: query
+        required: false
+        schema:
+          type: number
+          example: true
+        description: "Filter by IsActive (Boolean) (accepted values: 'true' or 'false')"
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /payment-methods/{{PAYMENT_METHODS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Payment methods object.
+      tags:
+      - payment-methods
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                MethodType:
+                  type: string
+                  description: ''
+                MethodName:
+                  type: string
+                  description: ''
+                IsDefualt:
+                  type: number
+                  description: ''
+                IsActive:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "MethodType": "card",
+                "MethodName": "Debbie Pollich",
+                "IsDefualt": true,
+                "IsActive": true
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Payment methods object.
+      tags:
+      - payment-methods
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /otp-verifications:
+    post:
+      summary: Create
+      description: Creates a new Otp verification object.
+      tags:
+      - otp-verifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Phone:
+                  type: string
+                  description: ''
+                Otp:
+                  type: string
+                  description: ''
+                Purpose:
+                  type: string
+                  description: ''
+                IsVerified:
+                  type: number
+                  description: ''
+                Attempts:
+                  type: number
+                  description: ''
+                ExpiresAt:
+                  type: string
+                  description: ''
+                VerifiedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Phone": "6141483599",
+                "Otp": "j055si",
+                "Purpose": "Login",
+                "IsVerified": false,
+                "Attempts": 2954,
+                "ExpiresAt": "2025-12-25T13:33:08",
+                "VerifiedAt": "2025-04-01T23:12:17"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Otp verification object by ID.
+      tags:
+      - otp-verifications
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Phone:
+                    type: string
+                    description: ''
+                  Otp:
+                    type: string
+                    description: ''
+                  Purpose:
+                    type: string
+                    description: ''
+                  IsVerified:
+                    type: number
+                    description: ''
+                  Attempts:
+                    type: number
+                    description: ''
+                  ExpiresAt:
+                    type: string
+                    description: ''
+                  VerifiedAt:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /otp-verifications?phone=facilis&otp=id&isVerified=True&attempts=32:
+    get:
+      summary: Search
+      description: Searches for Otp verification objects based on dynamic search criteria.
+      tags:
+      - otp-verifications
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Phone:
+                    type: string
+                    description: ''
+                  Otp:
+                    type: string
+                    description: ''
+                  Purpose:
+                    type: string
+                    description: ''
+                  IsVerified:
+                    type: number
+                    description: ''
+                  Attempts:
+                    type: number
+                    description: ''
+                  ExpiresAt:
+                    type: string
+                    description: ''
+                  VerifiedAt:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: phone
+        in: query
+        required: false
+        schema:
+          type: string
+          example: labore
+        description: Filter by Phone (String) (use exact match or partial match)
+      - name: otp
+        in: query
+        required: false
+        schema:
+          type: string
+          example: aperiam
+        description: Filter by Otp (String) (use exact match or partial match)
+      - name: isVerified
+        in: query
+        required: false
+        schema:
+          type: number
+          example: false
+        description: "Filter by IsVerified (Boolean) (accepted values: 'true' or 'false')"
+      - name: attempts
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 71
+        description: Filter by Attempts (Integer) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /otp-verifications/{{OTP_VERIFICATION_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Otp verification object.
+      tags:
+      - otp-verifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Phone:
+                  type: string
+                  description: ''
+                Otp:
+                  type: string
+                  description: ''
+                Purpose:
+                  type: string
+                  description: ''
+                IsVerified:
+                  type: number
+                  description: ''
+                Attempts:
+                  type: number
+                  description: ''
+                ExpiresAt:
+                  type: string
+                  description: ''
+                VerifiedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Phone": "4094655224",
+                "Otp": "3b1knt",
+                "Purpose": "Login",
+                "IsVerified": false,
+                "Attempts": 9380,
+                "ExpiresAt": "2025-09-06T16:32:27",
+                "VerifiedAt": "2025-06-24T08:12:50"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Otp verification object.
+      tags:
+      - otp-verifications
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /order-histories:
+    post:
+      summary: Create
+      description: Creates a new Order history object.
+      tags:
+      - order-histories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Status:
+                  type: string
+                  description: ''
+                PreviousStatus:
+                  type: string
+                  description: ''
+                StatusNote:
+                  type: string
+                  description: ''
+                UpdatedBy:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Status": "Qui consectetur dolorem.",
+                "PreviousStatus": "Id eius ex.",
+                "StatusNote": "Incidunt cupiditate id.",
+                "UpdatedBy": "Ea eveniet quasi."
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Order history object by ID.
+      tags:
+      - order-histories
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Status:
+                    type: string
+                    description: ''
+                  PreviousStatus:
+                    type: string
+                    description: ''
+                  StatusNote:
+                    type: string
+                    description: ''
+                  UpdatedBy:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-histories?status=dolor&previousStatus=sed&statusNote=nostrum&updatedBy=sit:
+    get:
+      summary: Search
+      description: Searches for Order history objects based on dynamic search criteria.
+      tags:
+      - order-histories
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Status:
+                    type: string
+                    description: ''
+                  PreviousStatus:
+                    type: string
+                    description: ''
+                  StatusNote:
+                    type: string
+                    description: ''
+                  UpdatedBy:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          example: at
+        description: Filter by Status (String) (use exact match or partial match)
+      - name: previousStatus
+        in: query
+        required: false
+        schema:
+          type: string
+          example: laboriosam
+        description: Filter by PreviousStatus (String) (use exact match or partial match)
+      - name: statusNote
+        in: query
+        required: false
+        schema:
+          type: string
+          example: et
+        description: Filter by StatusNote (String) (use exact match or partial match)
+      - name: updatedBy
+        in: query
+        required: false
+        schema:
+          type: string
+          example: eos
+        description: Filter by UpdatedBy (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /order-histories/{{ORDER_HISTORY_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Order history object.
+      tags:
+      - order-histories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Status:
+                  type: string
+                  description: ''
+                PreviousStatus:
+                  type: string
+                  description: ''
+                StatusNote:
+                  type: string
+                  description: ''
+                UpdatedBy:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "Status": "Sed quo laborum.",
+                "PreviousStatus": "Architecto qui dolores.",
+                "StatusNote": "Labore est sapiente.",
+                "UpdatedBy": "Sed cupiditate explicabo."
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Order history object.
+      tags:
+      - order-histories
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /user-reviews:
+    post:
+      summary: Create
+      description: Creates a new User reviews object.
+      tags:
+      - user-reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                ReviewType:
+                  type: string
+                  description: ''
+                OverallRating:
+                  type: number
+                  description: ''
+                FoodQualityRating:
+                  type: number
+                  description: ''
+                PackagingRating:
+                  type: number
+                  description: ''
+                ValueRating:
+                  type: number
+                  description: ''
+                ServiceRating:
+                  type: number
+                  description: ''
+                ReviewTitle:
+                  type: string
+                  description: ''
+                ReviewText:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "ReviewType": "Ut est modi.",
+                "OverallRating": 1686,
+                "FoodQualityRating": 6767,
+                "PackagingRating": 1151,
+                "ValueRating": 9764,
+                "ServiceRating": 1513,
+                "ReviewTitle": "Id id quam.",
+                "ReviewText": "Voluptatum fugiat quia iste dignissimos officia aspernatur. Omnis facere perferendis. Aut occaecati et sint animi aliquam corrupti autem corrupti. Adipisci deserunt consectetur officiis. Ut voluptatum animi rem ut."
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a User reviews object by ID.
+      tags:
+      - user-reviews
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  ReviewType:
+                    type: string
+                    description: ''
+                  OverallRating:
+                    type: number
+                    description: ''
+                  FoodQualityRating:
+                    type: number
+                    description: ''
+                  PackagingRating:
+                    type: number
+                    description: ''
+                  ValueRating:
+                    type: number
+                    description: ''
+                  ServiceRating:
+                    type: number
+                    description: ''
+                  ReviewTitle:
+                    type: string
+                    description: ''
+                  ReviewText:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-reviews?reviewType=consequatur&overallRating=20&foodQualityRating=97&packagingRating=31&valueRating=62&serviceRating=7&reviewTitle=temporibus&reviewText=Consequatur repellat aut nihil.:
+    get:
+      summary: Search
+      description: Searches for User reviews objects based on dynamic search criteria.
+      tags:
+      - user-reviews
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  UserId:
+                    type: string
+                    description: ''
+                  ReviewType:
+                    type: string
+                    description: ''
+                  OverallRating:
+                    type: number
+                    description: ''
+                  FoodQualityRating:
+                    type: number
+                    description: ''
+                  PackagingRating:
+                    type: number
+                    description: ''
+                  ValueRating:
+                    type: number
+                    description: ''
+                  ServiceRating:
+                    type: number
+                    description: ''
+                  ReviewTitle:
+                    type: string
+                    description: ''
+                  ReviewText:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: reviewType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: vitae
+        description: Filter by ReviewType (String) (use exact match or partial match)
+      - name: overallRating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 65
+        description: Filter by OverallRating (Integer) (use operators like gt, lt, eq)
+      - name: foodQualityRating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 31
+        description: Filter by FoodQualityRating (Integer) (use operators like gt, lt, eq)
+      - name: packagingRating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 98
+        description: Filter by PackagingRating (Integer) (use operators like gt, lt, eq)
+      - name: valueRating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 55
+        description: Filter by ValueRating (Integer) (use operators like gt, lt, eq)
+      - name: serviceRating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 31
+        description: Filter by ServiceRating (Integer) (use operators like gt, lt, eq)
+      - name: reviewTitle
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ab
+        description: Filter by ReviewTitle (String) (use exact match or partial match)
+      - name: reviewText
+        in: query
+        required: false
+        schema:
+          type: string
+          example: Neque quae aliquam omnis nostrum quis aut.
+        description: Filter by ReviewText (LongString) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /user-reviews/{{USER_REVIEWS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing User reviews object.
+      tags:
+      - user-reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                UserId:
+                  type: string
+                  description: ''
+                ReviewType:
+                  type: string
+                  description: ''
+                OverallRating:
+                  type: number
+                  description: ''
+                FoodQualityRating:
+                  type: number
+                  description: ''
+                PackagingRating:
+                  type: number
+                  description: ''
+                ValueRating:
+                  type: number
+                  description: ''
+                ServiceRating:
+                  type: number
+                  description: ''
+                ReviewTitle:
+                  type: string
+                  description: ''
+                ReviewText:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "UserId": "{{USER_ID}}",
+                "ReviewType": "Molestias inventore natus.",
+                "OverallRating": 4734,
+                "FoodQualityRating": 5180,
+                "PackagingRating": 9607,
+                "ValueRating": 7259,
+                "ServiceRating": 8209,
+                "ReviewTitle": "Ipsa et sed.",
+                "ReviewText": "Iure fuga eaque et neque nulla fugit occaecati. Laboriosam blanditiis harum veritatis impedit incidunt sint qui. Atque dolorem dolor dolores dolorem necessitatibus est nesciunt rerum. Nesciunt suscipit laborum dolorem ut rerum. Voluptate accusantium aut qui."
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing User reviews object.
+      tags:
+      - user-reviews
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /subscription-plans:
+    post:
+      summary: Create
+      description: Creates a new Subscription plan object.
+      tags:
+      - subscription-plans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PlanName:
+                  type: string
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                Duration:
+                  type: number
+                  description: ''
+                PricePerDay:
+                  type: number
+                  description: ''
+                TotalPrice:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "PlanName": "Alyssa Abernathy",
+                "Description": "pariatur aliquam",
+                "Duration": 8329,
+                "PricePerDay": 5083.661,
+                "TotalPrice": 1455.554
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Subscription plan object by ID.
+      tags:
+      - subscription-plans
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  PlanName:
+                    type: string
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  Duration:
+                    type: number
+                    description: ''
+                  PricePerDay:
+                    type: number
+                    description: ''
+                  TotalPrice:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /subscription-plans?planName=nihil&description=ratione&duration=74&pricePerDay=77.38794429653859&totalPrice=80.51238782269911:
+    get:
+      summary: Search
+      description: Searches for Subscription plan objects based on dynamic search criteria.
+      tags:
+      - subscription-plans
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  PlanName:
+                    type: string
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  Duration:
+                    type: number
+                    description: ''
+                  PricePerDay:
+                    type: number
+                    description: ''
+                  TotalPrice:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: planName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: expedita
+        description: Filter by PlanName (String) (use exact match or partial match)
+      - name: description
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ut
+        description: Filter by Description (String) (use exact match or partial match)
+      - name: duration
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 37
+        description: Filter by Duration (Integer) (use operators like gt, lt, eq)
+      - name: pricePerDay
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 29.487400687538056
+        description: Filter by PricePerDay (Float) (use operators like gt, lt, eq)
+      - name: totalPrice
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 7.937901657903634
+        description: Filter by TotalPrice (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /subscription-plans/{{SUBSCRIPTION_PLAN_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Subscription plan object.
+      tags:
+      - subscription-plans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PlanName:
+                  type: string
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                Duration:
+                  type: number
+                  description: ''
+                PricePerDay:
+                  type: number
+                  description: ''
+                TotalPrice:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "PlanName": "Karla Stracke",
+                "Description": "porro non quaerat omnis at quam officiis aut ad reprehenderit",
+                "Duration": 9632,
+                "PricePerDay": 128.58754,
+                "TotalPrice": 3328.0083
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Subscription plan object.
+      tags:
+      - subscription-plans
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /vendors:
+    post:
+      summary: Create
+      description: Creates a new Vendors object.
+      tags:
+      - vendors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BusinessName:
+                  type: string
+                  description: ''
+                BusinessType:
+                  type: string
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                Logo:
+                  type: string
+                  description: ''
+                ContactPhone:
+                  type: string
+                  description: ''
+                ContactEmail:
+                  type: string
+                  description: ''
+                OpeningHours:
+                  type: string
+                  description: ''
+                Rating:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "BusinessName": "Rufus O'Kon",
+                "BusinessType": "Molestiae earum est.",
+                "Description": "natus temporibus odit officia neque in nemo omnis in quod",
+                "Logo": "Ipsum dolorem quae.",
+                "ContactPhone": "6799631112",
+                "ContactEmail": "Ryder_Dach10@gmail.com",
+                "OpeningHours": "Natus culpa cupiditate.",
+                "Rating": 9478
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Vendors object by ID.
+      tags:
+      - vendors
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  BusinessName:
+                    type: string
+                    description: ''
+                  BusinessType:
+                    type: string
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  Logo:
+                    type: string
+                    description: ''
+                  ContactPhone:
+                    type: string
+                    description: ''
+                  ContactEmail:
+                    type: string
+                    description: ''
+                  OpeningHours:
+                    type: string
+                    description: ''
+                  Rating:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /vendors?businessName=delectus&businessType=harum&description=asperiores&logo=nihil&contactPhone=sit&contactEmail=voluptatem&openingHours=porro&rating=31:
+    get:
+      summary: Search
+      description: Searches for Vendors objects based on dynamic search criteria.
+      tags:
+      - vendors
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  BusinessName:
+                    type: string
+                    description: ''
+                  BusinessType:
+                    type: string
+                    description: ''
+                  Description:
+                    type: string
+                    description: ''
+                  Logo:
+                    type: string
+                    description: ''
+                  ContactPhone:
+                    type: string
+                    description: ''
+                  ContactEmail:
+                    type: string
+                    description: ''
+                  OpeningHours:
+                    type: string
+                    description: ''
+                  Rating:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: businessName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ut
+        description: Filter by BusinessName (String) (use exact match or partial match)
+      - name: businessType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: illo
+        description: Filter by BusinessType (String) (use exact match or partial match)
+      - name: description
+        in: query
+        required: false
+        schema:
+          type: string
+          example: perferendis
+        description: Filter by Description (String) (use exact match or partial match)
+      - name: logo
+        in: query
+        required: false
+        schema:
+          type: string
+          example: enim
+        description: Filter by Logo (String) (use exact match or partial match)
+      - name: contactPhone
+        in: query
+        required: false
+        schema:
+          type: string
+          example: perferendis
+        description: Filter by ContactPhone (String) (use exact match or partial match)
+      - name: contactEmail
+        in: query
+        required: false
+        schema:
+          type: string
+          example: incidunt
+        description: Filter by ContactEmail (String) (use exact match or partial match)
+      - name: openingHours
+        in: query
+        required: false
+        schema:
+          type: string
+          example: doloremque
+        description: Filter by OpeningHours (String) (use exact match or partial match)
+      - name: rating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 51
+        description: Filter by Rating (Integer) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /vendors/{{VENDORS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Vendors object.
+      tags:
+      - vendors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                BusinessName:
+                  type: string
+                  description: ''
+                BusinessType:
+                  type: string
+                  description: ''
+                Description:
+                  type: string
+                  description: ''
+                Logo:
+                  type: string
+                  description: ''
+                ContactPhone:
+                  type: string
+                  description: ''
+                ContactEmail:
+                  type: string
+                  description: ''
+                OpeningHours:
+                  type: string
+                  description: ''
+                Rating:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "BusinessName": "Enrique Dicki",
+                "BusinessType": "Rerum inventore est.",
+                "Description": "aperiam repellendus consectetur voluptatem occaecati ratione",
+                "Logo": "Velit est consectetur.",
+                "ContactPhone": "5063887015",
+                "ContactEmail": "Jaden.Watsica@gmail.com",
+                "OpeningHours": "Voluptas atque velit.",
+                "Rating": 2466
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Vendors object.
+      tags:
+      - vendors
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /delivery-partners:
+    post:
+      summary: Create
+      description: Creates a new Delivery partner object.
+      tags:
+      - delivery-partners
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PartnerName:
+                  type: string
+                  description: ''
+                PartnerType:
+                  type: string
+                  description: ''
+                Phone:
+                  type: string
+                  description: ''
+                Email:
+                  type: string
+                  description: ''
+                VehicleType:
+                  type: string
+                  description: ''
+                VehicleNo:
+                  type: string
+                  description: ''
+                LicenseNo:
+                  type: string
+                  description: ''
+                CoverageAreas:
+                  type: string
+                  description: ''
+                Rating:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "PartnerName": "Sheryl Schmeler",
+                "PartnerType": "Distinctio dolor rem.",
+                "Phone": "7420596682",
+                "Email": "Haskell58@yahoo.com",
+                "VehicleType": "Dicta amet alias.",
+                "VehicleNo": "Voluptatem non doloremque.",
+                "LicenseNo": "Ut doloribus voluptas.",
+                "CoverageAreas": "Odio qui amet.",
+                "Rating": 3516
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Delivery partner object by ID.
+      tags:
+      - delivery-partners
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  PartnerName:
+                    type: string
+                    description: ''
+                  PartnerType:
+                    type: string
+                    description: ''
+                  Phone:
+                    type: string
+                    description: ''
+                  Email:
+                    type: string
+                    description: ''
+                  VehicleType:
+                    type: string
+                    description: ''
+                  VehicleNo:
+                    type: string
+                    description: ''
+                  LicenseNo:
+                    type: string
+                    description: ''
+                  CoverageAreas:
+                    type: string
+                    description: ''
+                  Rating:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-partners?partnerName=cupiditate&partnerType=architecto&phone=nihil&email=sit&vehicleType=aut&vehicleNo=aut&licenseNo=expedita&coverageAreas=quisquam&rating=45:
+    get:
+      summary: Search
+      description: Searches for Delivery partner objects based on dynamic search criteria.
+      tags:
+      - delivery-partners
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  PartnerName:
+                    type: string
+                    description: ''
+                  PartnerType:
+                    type: string
+                    description: ''
+                  Phone:
+                    type: string
+                    description: ''
+                  Email:
+                    type: string
+                    description: ''
+                  VehicleType:
+                    type: string
+                    description: ''
+                  VehicleNo:
+                    type: string
+                    description: ''
+                  LicenseNo:
+                    type: string
+                    description: ''
+                  CoverageAreas:
+                    type: string
+                    description: ''
+                  Rating:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: partnerName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ex
+        description: Filter by PartnerName (String) (use exact match or partial match)
+      - name: partnerType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: iure
+        description: Filter by PartnerType (String) (use exact match or partial match)
+      - name: phone
+        in: query
+        required: false
+        schema:
+          type: string
+          example: quia
+        description: Filter by Phone (String) (use exact match or partial match)
+      - name: email
+        in: query
+        required: false
+        schema:
+          type: string
+          example: magnam
+        description: Filter by Email (String) (use exact match or partial match)
+      - name: vehicleType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: id
+        description: Filter by VehicleType (String) (use exact match or partial match)
+      - name: vehicleNo
+        in: query
+        required: false
+        schema:
+          type: string
+          example: quisquam
+        description: Filter by VehicleNo (String) (use exact match or partial match)
+      - name: licenseNo
+        in: query
+        required: false
+        schema:
+          type: string
+          example: labore
+        description: Filter by LicenseNo (String) (use exact match or partial match)
+      - name: coverageAreas
+        in: query
+        required: false
+        schema:
+          type: string
+          example: eum
+        description: Filter by CoverageAreas (String) (use exact match or partial match)
+      - name: rating
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 52
+        description: Filter by Rating (Integer) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-partners/{{DELIVERY_PARTNER_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Delivery partner object.
+      tags:
+      - delivery-partners
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                PartnerName:
+                  type: string
+                  description: ''
+                PartnerType:
+                  type: string
+                  description: ''
+                Phone:
+                  type: string
+                  description: ''
+                Email:
+                  type: string
+                  description: ''
+                VehicleType:
+                  type: string
+                  description: ''
+                VehicleNo:
+                  type: string
+                  description: ''
+                LicenseNo:
+                  type: string
+                  description: ''
+                CoverageAreas:
+                  type: string
+                  description: ''
+                Rating:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "PartnerName": "Troy Ruecker",
+                "PartnerType": "Perspiciatis id maxime.",
+                "Phone": "9919516138",
+                "Email": "Lamar15@yahoo.com",
+                "VehicleType": "Ut quos et.",
+                "VehicleNo": "Ut id minima.",
+                "LicenseNo": "Enim non officiis.",
+                "CoverageAreas": "Necessitatibus quisquam repudiandae.",
+                "Rating": 3798
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Delivery partner object.
+      tags:
+      - delivery-partners
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /product-variants:
+    post:
+      summary: Create
+      description: Creates a new Product variants object.
+      tags:
+      - product-variants
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                VariantName:
+                  type: string
+                  description: ''
+                VariantType:
+                  type: string
+                  description: ''
+                PriceAdjustments:
+                  type: string
+                  description: ''
+                StockQuantity:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "VariantName": "Leslie Walker",
+                "VariantType": "Minus occaecati nesciunt.",
+                "PriceAdjustments": "Et atque consectetur.",
+                "StockQuantity": 8304
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Product variants object by ID.
+      tags:
+      - product-variants
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  VariantName:
+                    type: string
+                    description: ''
+                  VariantType:
+                    type: string
+                    description: ''
+                  PriceAdjustments:
+                    type: string
+                    description: ''
+                  StockQuantity:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /product-variants?variantName=et&variantType=possimus&priceAdjustments=quam&stockQuantity=52:
+    get:
+      summary: Search
+      description: Searches for Product variants objects based on dynamic search criteria.
+      tags:
+      - product-variants
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  VariantName:
+                    type: string
+                    description: ''
+                  VariantType:
+                    type: string
+                    description: ''
+                  PriceAdjustments:
+                    type: string
+                    description: ''
+                  StockQuantity:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: variantName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: perspiciatis
+        description: Filter by VariantName (String) (use exact match or partial match)
+      - name: variantType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: sed
+        description: Filter by VariantType (String) (use exact match or partial match)
+      - name: priceAdjustments
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ipsum
+        description: Filter by PriceAdjustments (String) (use exact match or partial match)
+      - name: stockQuantity
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 84
+        description: Filter by StockQuantity (Integer) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /product-variants/{{PRODUCT_VARIANTS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Product variants object.
+      tags:
+      - product-variants
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                VariantName:
+                  type: string
+                  description: ''
+                VariantType:
+                  type: string
+                  description: ''
+                PriceAdjustments:
+                  type: string
+                  description: ''
+                StockQuantity:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "VariantName": "Iris Heidenreich",
+                "VariantType": "Voluptas fugiat consequatur.",
+                "PriceAdjustments": "Dolor est et.",
+                "StockQuantity": 5226
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Product variants object.
+      tags:
+      - product-variants
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /delivery-charges:
+    post:
+      summary: Create
+      description: Creates a new Delivery charges object.
+      tags:
+      - delivery-charges
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ServiceType:
+                  type: string
+                  description: ''
+                MinDistance:
+                  type: number
+                  description: ''
+                MaxDistance:
+                  type: number
+                  description: ''
+                BaseCharge:
+                  type: number
+                  description: ''
+                PerKmCharge:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "ServiceType": "Voluptas exercitationem voluptates.",
+                "MinDistance": 5950,
+                "MaxDistance": 6518,
+                "BaseCharge": 2134.7927,
+                "PerKmCharge": 4470.682
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Delivery charges object by ID.
+      tags:
+      - delivery-charges
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ServiceType:
+                    type: string
+                    description: ''
+                  MinDistance:
+                    type: number
+                    description: ''
+                  MaxDistance:
+                    type: number
+                    description: ''
+                  BaseCharge:
+                    type: number
+                    description: ''
+                  PerKmCharge:
+                    type: number
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-charges?serviceType=expedita&minDistance=51&maxDistance=81&baseCharge=95.36309522054849&perKmCharge=33.33374870757454:
+    get:
+      summary: Search
+      description: Searches for Delivery charges objects based on dynamic search criteria.
+      tags:
+      - delivery-charges
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ServiceType:
+                    type: string
+                    description: ''
+                  MinDistance:
+                    type: number
+                    description: ''
+                  MaxDistance:
+                    type: number
+                    description: ''
+                  BaseCharge:
+                    type: number
+                    description: ''
+                  PerKmCharge:
+                    type: number
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: serviceType
+        in: query
+        required: false
+        schema:
+          type: string
+          example: aut
+        description: Filter by ServiceType (String) (use exact match or partial match)
+      - name: minDistance
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 9
+        description: Filter by MinDistance (Integer) (use operators like gt, lt, eq)
+      - name: maxDistance
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 25
+        description: Filter by MaxDistance (Integer) (use operators like gt, lt, eq)
+      - name: baseCharge
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 81.6206548736527
+        description: Filter by BaseCharge (Float) (use operators like gt, lt, eq)
+      - name: perKmCharge
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 17.232246664345297
+        description: Filter by PerKmCharge (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /delivery-charges/{{DELIVERY_CHARGES_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Delivery charges object.
+      tags:
+      - delivery-charges
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ServiceType:
+                  type: string
+                  description: ''
+                MinDistance:
+                  type: number
+                  description: ''
+                MaxDistance:
+                  type: number
+                  description: ''
+                BaseCharge:
+                  type: number
+                  description: ''
+                PerKmCharge:
+                  type: number
+                  description: ''
+            example: >-
+              {
+                "ServiceType": "Consequatur qui omnis.",
+                "MinDistance": 4403,
+                "MaxDistance": 2840,
+                "BaseCharge": 5689.524,
+                "PerKmCharge": 1320.4271
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Delivery charges object.
+      tags:
+      - delivery-charges
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /inventories:
+    post:
+      summary: Create
+      description: Creates a new Inventory object.
+      tags:
+      - inventories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeType:
+                  type: string
+                  description: ''
+                QuantityChange:
+                  type: number
+                  description: ''
+                QuantityBefore:
+                  type: number
+                  description: ''
+                QuantityAfter:
+                  type: number
+                  description: ''
+                ReferenceType:
+                  type: string
+                  description: ''
+                Notes:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "ChangeType": "Return",
+                "QuantityChange": 8091,
+                "QuantityBefore": 537,
+                "QuantityAfter": 289,
+                "ReferenceType": "Purchase",
+                "Notes": "Pariatur quisquam nam."
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Inventory object by ID.
+      tags:
+      - inventories
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ChangeType:
+                    type: string
+                    description: ''
+                  QuantityChange:
+                    type: number
+                    description: ''
+                  QuantityBefore:
+                    type: number
+                    description: ''
+                  QuantityAfter:
+                    type: number
+                    description: ''
+                  ReferenceType:
+                    type: string
+                    description: ''
+                  Notes:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /inventories?quantityChange=95&quantityBefore=72&quantityAfter=36&notes=qui:
+    get:
+      summary: Search
+      description: Searches for Inventory objects based on dynamic search criteria.
+      tags:
+      - inventories
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ChangeType:
+                    type: string
+                    description: ''
+                  QuantityChange:
+                    type: number
+                    description: ''
+                  QuantityBefore:
+                    type: number
+                    description: ''
+                  QuantityAfter:
+                    type: number
+                    description: ''
+                  ReferenceType:
+                    type: string
+                    description: ''
+                  Notes:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: quantityChange
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 25
+        description: Filter by QuantityChange (Integer) (use operators like gt, lt, eq)
+      - name: quantityBefore
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 59
+        description: Filter by QuantityBefore (Integer) (use operators like gt, lt, eq)
+      - name: quantityAfter
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 32
+        description: Filter by QuantityAfter (Integer) (use operators like gt, lt, eq)
+      - name: notes
+        in: query
+        required: false
+        schema:
+          type: string
+          example: ipsum
+        description: Filter by Notes (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /inventories/{{INVENTORY_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Inventory object.
+      tags:
+      - inventories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ChangeType:
+                  type: string
+                  description: ''
+                QuantityChange:
+                  type: number
+                  description: ''
+                QuantityBefore:
+                  type: number
+                  description: ''
+                QuantityAfter:
+                  type: number
+                  description: ''
+                ReferenceType:
+                  type: string
+                  description: ''
+                Notes:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "ChangeType": "Damage",
+                "QuantityChange": 4349,
+                "QuantityBefore": 2074,
+                "QuantityAfter": 9235,
+                "ReferenceType": "Purchase",
+                "Notes": "Laborum minima cum."
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Inventory object.
+      tags:
+      - inventories
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /discounts:
+    post:
+      summary: Create
+      description: Creates a new Discounts object.
+      tags:
+      - discounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                DiscountName:
+                  type: string
+                  description: ''
+                DiscountType:
+                  type: string
+                  description: ''
+                DiscountValue:
+                  type: number
+                  description: ''
+                MaxDiscountAmount:
+                  type: number
+                  description: ''
+                MinPurchaseAmount:
+                  type: number
+                  description: ''
+                ApplicableTo:
+                  type: string
+                  description: ''
+                CounponCode:
+                  type: string
+                  description: ''
+                UsageLimit:
+                  type: number
+                  description: ''
+                ValidFrom:
+                  type: string
+                  description: ''
+                ValidTo:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "DiscountName": "Kristina Wunsch",
+                "DiscountType": "FreeShipping",
+                "DiscountValue": 3809,
+                "MaxDiscountAmount": 7116.1914,
+                "MinPurchaseAmount": 2910.454,
+                "ApplicableTo": "Delectus saepe cupiditate.",
+                "CounponCode": "Eligendi rerum doloribus.",
+                "UsageLimit": 125,
+                "ValidFrom": "2025-07-27T05:25:32",
+                "ValidTo": "Non voluptate atque."
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Discounts object by ID.
+      tags:
+      - discounts
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  DiscountName:
+                    type: string
+                    description: ''
+                  DiscountType:
+                    type: string
+                    description: ''
+                  DiscountValue:
+                    type: number
+                    description: ''
+                  MaxDiscountAmount:
+                    type: number
+                    description: ''
+                  MinPurchaseAmount:
+                    type: number
+                    description: ''
+                  ApplicableTo:
+                    type: string
+                    description: ''
+                  CounponCode:
+                    type: string
+                    description: ''
+                  UsageLimit:
+                    type: number
+                    description: ''
+                  ValidFrom:
+                    type: string
+                    description: ''
+                  ValidTo:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /discounts?discountName=id&discountValue=56&maxDiscountAmount=15.023778866124315&minPurchaseAmount=81.99151820811828&applicableTo=eos&counponCode=ut&usageLimit=37&validTo=eaque:
+    get:
+      summary: Search
+      description: Searches for Discounts objects based on dynamic search criteria.
+      tags:
+      - discounts
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  DiscountName:
+                    type: string
+                    description: ''
+                  DiscountType:
+                    type: string
+                    description: ''
+                  DiscountValue:
+                    type: number
+                    description: ''
+                  MaxDiscountAmount:
+                    type: number
+                    description: ''
+                  MinPurchaseAmount:
+                    type: number
+                    description: ''
+                  ApplicableTo:
+                    type: string
+                    description: ''
+                  CounponCode:
+                    type: string
+                    description: ''
+                  UsageLimit:
+                    type: number
+                    description: ''
+                  ValidFrom:
+                    type: string
+                    description: ''
+                  ValidTo:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: discountName
+        in: query
+        required: false
+        schema:
+          type: string
+          example: magnam
+        description: Filter by DiscountName (String) (use exact match or partial match)
+      - name: discountValue
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 87
+        description: Filter by DiscountValue (Integer) (use operators like gt, lt, eq)
+      - name: maxDiscountAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 63.58361760985587
+        description: Filter by MaxDiscountAmount (Float) (use operators like gt, lt, eq)
+      - name: minPurchaseAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 13.117257478833766
+        description: Filter by MinPurchaseAmount (Float) (use operators like gt, lt, eq)
+      - name: applicableTo
+        in: query
+        required: false
+        schema:
+          type: string
+          example: qui
+        description: Filter by ApplicableTo (String) (use exact match or partial match)
+      - name: counponCode
+        in: query
+        required: false
+        schema:
+          type: string
+          example: nobis
+        description: Filter by CounponCode (String) (use exact match or partial match)
+      - name: usageLimit
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 5
+        description: Filter by UsageLimit (Integer) (use operators like gt, lt, eq)
+      - name: validTo
+        in: query
+        required: false
+        schema:
+          type: string
+          example: molestiae
+        description: Filter by ValidTo (String) (use exact match or partial match)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /discounts/{{DISCOUNTS_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Discounts object.
+      tags:
+      - discounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                DiscountName:
+                  type: string
+                  description: ''
+                DiscountType:
+                  type: string
+                  description: ''
+                DiscountValue:
+                  type: number
+                  description: ''
+                MaxDiscountAmount:
+                  type: number
+                  description: ''
+                MinPurchaseAmount:
+                  type: number
+                  description: ''
+                ApplicableTo:
+                  type: string
+                  description: ''
+                CounponCode:
+                  type: string
+                  description: ''
+                UsageLimit:
+                  type: number
+                  description: ''
+                ValidFrom:
+                  type: string
+                  description: ''
+                ValidTo:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "DiscountName": "Anne Langosh",
+                "DiscountType": "FreeShipping",
+                "DiscountValue": 9727,
+                "MaxDiscountAmount": 3777.7112,
+                "MinPurchaseAmount": 3633.8115,
+                "ApplicableTo": "Dolorum molestias est.",
+                "CounponCode": "Similique exercitationem provident.",
+                "UsageLimit": 434,
+                "ValidFrom": "2025-11-02T17:35:04",
+                "ValidTo": "Modi libero ab."
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Discounts object.
+      tags:
+      - discounts
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+  /discount-usages:
+    post:
+      summary: Create
+      description: Creates a new Discount usage object.
+      tags:
+      - discount-usages
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                DiscountAmount:
+                  type: number
+                  description: ''
+                UsedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "DiscountAmount": 8223.934,
+                "UsedAt": "2025-04-21T11:54:23"
+              }
+      responses:
+        201:
+          description: Created successfully
+        400:
+          description: Bad Request
+    get:
+      summary: Get
+      description: Retrieves a Discount usage object by ID.
+      tags:
+      - discount-usages
+      responses:
+        200:
+          description: Successful retrieval
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  DiscountAmount:
+                    type: number
+                    description: ''
+                  UsedAt:
+                    type: string
+                    description: ''
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to retrieve.
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /discount-usages?discountAmount=84.8734261600622:
+    get:
+      summary: Search
+      description: Searches for Discount usage objects based on dynamic search criteria.
+      tags:
+      - discount-usages
+      responses:
+        200:
+          description: Search successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  DiscountAmount:
+                    type: number
+                    description: ''
+                  UsedAt:
+                    type: string
+                    description: ''
+        400:
+          description: Bad Request
+      parameters:
+      - name: discountAmount
+        in: query
+        required: false
+        schema:
+          type: number
+          example: 52.54268377346991
+        description: Filter by DiscountAmount (Float) (use operators like gt, lt, eq)
+      - name: Content-Type
+        in: header
+        required: true
+        schema:
+          type: string
+        description: The content type of the request.
+  /discount-usages/{{DISCOUNT_USAGE_ID}}:
+    put:
+      summary: Update
+      description: Updates an existing Discount usage object.
+      tags:
+      - discount-usages
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                DiscountAmount:
+                  type: number
+                  description: ''
+                UsedAt:
+                  type: string
+                  description: ''
+            example: >-
+              {
+                "DiscountAmount": 2804.8416,
+                "UsedAt": "2025-08-24T04:36:55"
+              }
+      responses:
+        200:
+          description: Updated successfully
+        404:
+          description: Not Found
+    delete:
+      summary: Delete
+      description: Deletes an existing Discount usage object.
+      tags:
+      - discount-usages
+      responses:
+        204:
+          description: Deleted successfully
+        404:
+          description: Not Found
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The ID of the resource to delete.
+components:
+  schemas:
+    UsersAddress:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        AddressType:
+          type: string
+          description: ''
+        AddressLine1:
+          type: string
+          description: ''
+        City:
+          type: string
+          description: ''
+        PostalCode:
+          type: string
+          description: ''
+        IsDefault:
+          type: number
+          description: ''
+        AddressLine2:
+          type: string
+          description: ''
+        State:
+          type: string
+          description: ''
+    ProductCategories:
+      type: object
+      properties:
+        CategoryName:
+          type: string
+          description: ''
+        CategoryImage:
+          type: string
+          description: ''
+        IsActive:
+          type: number
+          description: ''
+    Products:
+      type: object
+      properties:
+        ProductName:
+          type: string
+          description: ''
+        ProductDescription:
+          type: string
+          description: ''
+        ProductImage:
+          type: string
+          description: ''
+        Price:
+          type: number
+          description: ''
+        IsAvailable:
+          type: number
+          description: ''
+        ProductType:
+          type: string
+          description: ''
+        Quantity:
+          type: number
+          description: ''
+        Weight:
+          type: number
+          description: ''
+        FinalPrice:
+          type: number
+          description: ''
+    Shoppingcart:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        Quantity:
+          type: number
+          description: ''
+        UnitPrice:
+          type: number
+          description: ''
+        SpecialInstructions:
+          type: string
+          description: ''
+        AddedAt:
+          type: string
+          description: ''
+    Order:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        OrderNumber:
+          type: string
+          description: ''
+        DeliveryAddressId:
+          type: string
+          description: ''
+        OrderStatus:
+          type: string
+          description: ''
+        PaymentMethod:
+          type: string
+          description: ''
+        DeliveryCharges:
+          type: number
+          description: ''
+        TotalAmount:
+          type: number
+          description: ''
+        PaymentStatus:
+          type: string
+          description: ''
+        TaxAmount:
+          type: number
+          description: ''
+        DiscountAmount:
+          type: number
+          description: ''
+        SubTotal:
+          type: number
+          description: ''
+        EstimateddeliveryTime:
+          type: string
+          description: ''
+        ActualDeliveryTime:
+          type: string
+          description: ''
+        CancellationReason:
+          type: string
+          description: ''
+    OrderItems:
+      type: object
+      properties:
+        Quantity:
+          type: number
+          description: ''
+        UnitPrice:
+          type: number
+          description: ''
+        TotalPrice:
+          type: number
+          description: ''
+        ItemName:
+          type: string
+          description: ''
+    UserSubscription:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        DeliveryTime:
+          type: string
+          description: ''
+        Status:
+          type: string
+          description: ''
+        StartDate:
+          type: string
+          description: ''
+        EndDate:
+          type: string
+          description: ''
+        SubscriptionName:
+          type: string
+          description: ''
+        TotalAmount:
+          type: number
+          description: ''
+    UserWallets:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        Balance:
+          type: number
+          description: ''
+    WalletTransactions:
+      type: object
+      properties:
+        TransactionType:
+          type: string
+          description: ''
+        Amount:
+          type: number
+          description: ''
+        Description:
+          type: string
+          description: ''
+        ReferenceOrderId:
+          type: string
+          description: ''
+        PaymentMethod:
+          type: string
+          description: ''
+        TransactionStatus:
+          type: string
+          description: ''
+    DeliverySlots:
+      type: object
+      properties:
+        SlotDate:
+          type: string
+          description: ''
+        StartTime:
+          type: string
+          description: ''
+        EndTime:
+          type: string
+          description: ''
+        MaxOrders:
+          type: number
+          description: ''
+        CurrentOrders:
+          type: number
+          description: ''
+        IsAvailable:
+          type: number
+          description: ''
+        SlotName:
+          type: string
+          description: ''
+    OrderDeliverySlots:
+      type: object
+      properties:
+        BookedAt:
+          type: string
+          description: ''
+    UserNotification:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        NotificationType:
+          type: string
+          description: ''
+        Title:
+          type: string
+          description: ''
+        Message:
+          type: string
+          description: ''
+        IsRead:
+          type: number
+          description: ''
+        IsPushSent:
+          type: number
+          description: ''
+    PaymentMethods:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        MethodType:
+          type: string
+          description: ''
+        MethodName:
+          type: string
+          description: ''
+        IsDefualt:
+          type: number
+          description: ''
+        IsActive:
+          type: number
+          description: ''
+    OtpVerification:
+      type: object
+      properties:
+        Phone:
+          type: string
+          description: ''
+        Otp:
+          type: string
+          description: ''
+        Purpose:
+          type: string
+          description: ''
+        IsVerified:
+          type: number
+          description: ''
+        Attempts:
+          type: number
+          description: ''
+        ExpiresAt:
+          type: string
+          description: ''
+        VerifiedAt:
+          type: string
+          description: ''
+    OrderHistory:
+      type: object
+      properties:
+        Status:
+          type: string
+          description: ''
+        PreviousStatus:
+          type: string
+          description: ''
+        StatusNote:
+          type: string
+          description: ''
+        UpdatedBy:
+          type: string
+          description: ''
+    UserReviews:
+      type: object
+      properties:
+        UserId:
+          type: string
+          description: ''
+        ReviewType:
+          type: string
+          description: ''
+        OverallRating:
+          type: number
+          description: ''
+        FoodQualityRating:
+          type: number
+          description: ''
+        PackagingRating:
+          type: number
+          description: ''
+        ValueRating:
+          type: number
+          description: ''
+        ServiceRating:
+          type: number
+          description: ''
+        ReviewTitle:
+          type: string
+          description: ''
+        ReviewText:
+          type: string
+          description: ''
+    SubscriptionPlan:
+      type: object
+      properties:
+        PlanName:
+          type: string
+          description: ''
+        Description:
+          type: string
+          description: ''
+        Duration:
+          type: number
+          description: ''
+        PricePerDay:
+          type: number
+          description: ''
+        TotalPrice:
+          type: number
+          description: ''
+    Vendors:
+      type: object
+      properties:
+        BusinessName:
+          type: string
+          description: ''
+        BusinessType:
+          type: string
+          description: ''
+        Description:
+          type: string
+          description: ''
+        Logo:
+          type: string
+          description: ''
+        ContactPhone:
+          type: string
+          description: ''
+        ContactEmail:
+          type: string
+          description: ''
+        OpeningHours:
+          type: string
+          description: ''
+        Rating:
+          type: number
+          description: ''
+    DeliveryPartner:
+      type: object
+      properties:
+        PartnerName:
+          type: string
+          description: ''
+        PartnerType:
+          type: string
+          description: ''
+        Phone:
+          type: string
+          description: ''
+        Email:
+          type: string
+          description: ''
+        VehicleType:
+          type: string
+          description: ''
+        VehicleNo:
+          type: string
+          description: ''
+        LicenseNo:
+          type: string
+          description: ''
+        CoverageAreas:
+          type: string
+          description: ''
+        Rating:
+          type: number
+          description: ''
+    ProductVariants:
+      type: object
+      properties:
+        VariantName:
+          type: string
+          description: ''
+        VariantType:
+          type: string
+          description: ''
+        PriceAdjustments:
+          type: string
+          description: ''
+        StockQuantity:
+          type: number
+          description: ''
+    DeliveryCharges:
+      type: object
+      properties:
+        ServiceType:
+          type: string
+          description: ''
+        MinDistance:
+          type: number
+          description: ''
+        MaxDistance:
+          type: number
+          description: ''
+        BaseCharge:
+          type: number
+          description: ''
+        PerKmCharge:
+          type: number
+          description: ''
+    Inventory:
+      type: object
+      properties:
+        ChangeType:
+          type: string
+          description: ''
+        QuantityChange:
+          type: number
+          description: ''
+        QuantityBefore:
+          type: number
+          description: ''
+        QuantityAfter:
+          type: number
+          description: ''
+        ReferenceType:
+          type: string
+          description: ''
+        Notes:
+          type: string
+          description: ''
+    Discounts:
+      type: object
+      properties:
+        DiscountName:
+          type: string
+          description: ''
+        DiscountType:
+          type: string
+          description: ''
+        DiscountValue:
+          type: number
+          description: ''
+        MaxDiscountAmount:
+          type: number
+          description: ''
+        MinPurchaseAmount:
+          type: number
+          description: ''
+        ApplicableTo:
+          type: string
+          description: ''
+        CounponCode:
+          type: string
+          description: ''
+        UsageLimit:
+          type: number
+          description: ''
+        ValidFrom:
+          type: string
+          description: ''
+        ValidTo:
+          type: string
+          description: ''
+    DiscountUsage:
+      type: object
+      properties:
+        DiscountAmount:
+          type: number
+          description: ''
+        UsedAt:
+          type: string
+          description: ''
+servers:
+- url: http://localhost:1975/api/v1

@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Users address
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/users-addresses/search?userId=1eac8056-17c9-52df-4f8c-a2a1072de2bb&addressType=unde&addressLine1=Quos voluptas esse quo quo fugit dolorem sed ratione. Hic quos distinctio tempore quae facere dignissimos quia aspernatur vero. Reiciendis voluptate et necessitatibus odit voluptate vero. Adipisci dolorum at atque. Asperiores molestiae et possimus minus expedita sapiente.&city=Ut voluptas rerum.&postalCode=Voluptatum nam maxime.&isDefault=true&addressLine2=Consequatur temporibus earum. Et odio aliquam cumque recusandae molestias explicabo voluptatem nesciunt laudantium. Laboriosam cupiditate praesentium ut ipsa voluptatem officia adipisci est quos. Earum totam harum iure dignissimos quia qui sit ipsa. Deserunt ea eius qui minus ipsum omnis porro.&state=Sequi distinctio quis.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Users addresses records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

@@ -1,0 +1,90 @@
+
+meta {
+  name: Create Discounts
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/discounts
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductCategoriesId": "{{PRODUCT_CATEGORIES_ID}}",
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "VendorsId": "{{VENDORS_ID}}",
+    "DiscountName": "Marvin Abshire",
+    "DiscountType": "FlatAmount",
+    "DiscountValue": 7748,
+    "MaxDiscountAmount": 9157.719,
+    "MinPurchaseAmount": 2373.5225,
+    "ApplicableTo": "A non beatae.",
+    "CounponCode": "Corporis maiores tenetur.",
+    "UsageLimit": 8142,
+    "ValidFrom": "2026-02-22T18:57:05",
+    "ValidTo": "Assumenda tempore harum."
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('DISCOUNTS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Discounts created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductCategoriesId');
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('DiscountName');
+        expect(jsonRes.Data).to.have.property('DiscountType');
+        expect(jsonRes.Data).to.have.property('DiscountValue');
+        expect(jsonRes.Data).to.have.property('MaxDiscountAmount');
+        expect(jsonRes.Data).to.have.property('MinPurchaseAmount');
+        expect(jsonRes.Data).to.have.property('ApplicableTo');
+        expect(jsonRes.Data).to.have.property('CounponCode');
+        expect(jsonRes.Data).to.have.property('UsageLimit');
+        expect(jsonRes.Data).to.have.property('ValidFrom');
+        expect(jsonRes.Data).to.have.property('ValidTo');
+
+        expect(jsonRes.Data.ProductCategoriesId).equals('{{PRODUCT_CATEGORIES_ID}}');
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.DiscountName).equals("Marvin Abshire");
+        expect(jsonRes.Data.DiscountType).equals("FlatAmount");
+        expect(jsonRes.Data.DiscountValue).equals(7748);
+        expect(jsonRes.Data.MaxDiscountAmount).equals(9157.719);
+        expect(jsonRes.Data.MinPurchaseAmount).equals(2373.5225);
+        expect(jsonRes.Data.ApplicableTo).equals("A non beatae.");
+        expect(jsonRes.Data.CounponCode).equals("Corporis maiores tenetur.");
+        expect(jsonRes.Data.UsageLimit).equals(8142);
+        expect(jsonRes.Data.ValidFrom).equals("2026-02-22T18:57:05");
+        expect(jsonRes.Data.ValidTo).equals("Assumenda tempore harum.");
+
+    });
+    
+}

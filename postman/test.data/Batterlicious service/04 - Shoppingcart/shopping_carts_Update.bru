@@ -1,0 +1,67 @@
+
+meta {
+  name: Update Shoppingcart
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/shoppingcarts/{{SHOPPINGCART_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "VendorsId": "{{VENDORS_ID}}",
+    "ProductVariantsId": "{{PRODUCT_VARIANTS_ID}}",
+    "UserId": "{{USER_ID}}",
+    "Quantity": 2502,
+    "UnitPrice": 4210.488,
+    "SpecialInstructions": "Aliquid odit maiores.",
+    "AddedAt": "2026-02-11T02:21:02"
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Shoppingcarts updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('ProductVariantsId');
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('Quantity');
+        expect(jsonRes.Data).to.have.property('UnitPrice');
+        expect(jsonRes.Data).to.have.property('SpecialInstructions');
+        expect(jsonRes.Data).to.have.property('AddedAt');
+
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.ProductVariantsId).equals('{{PRODUCT_VARIANTS_ID}}');
+        expect(jsonRes.Data.Quantity).equals(2502);
+        expect(jsonRes.Data.UnitPrice).equals(4210.488);
+        expect(jsonRes.Data.SpecialInstructions).equals("Aliquid odit maiores.");
+        expect(jsonRes.Data.AddedAt).equals("2026-02-11T02:21:02");
+
+    });
+    
+}

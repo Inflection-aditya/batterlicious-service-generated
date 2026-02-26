@@ -1,0 +1,72 @@
+
+meta {
+  name: Create Otp verification
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/otp-verifications
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "Phone": "0121169180",
+    "Otp": "oypq33",
+    "Purpose": "Registration",
+    "IsVerified": true,
+    "Attempts": 925,
+    "ExpiresAt": "2025-12-31T03:19:05",
+    "VerifiedAt": "2025-08-18T18:59:48"
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('OTP_VERIFICATION_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Otp verifications created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('Phone');
+        expect(jsonRes.Data).to.have.property('Otp');
+        expect(jsonRes.Data).to.have.property('Purpose');
+        expect(jsonRes.Data).to.have.property('IsVerified');
+        expect(jsonRes.Data).to.have.property('Attempts');
+        expect(jsonRes.Data).to.have.property('ExpiresAt');
+        expect(jsonRes.Data).to.have.property('VerifiedAt');
+
+        expect(jsonRes.Data.Phone).equals("0121169180");
+        expect(jsonRes.Data.Otp).equals("oypq33");
+        expect(jsonRes.Data.Purpose).equals("Registration");
+        expect(jsonRes.Data.IsVerified).equals(true);
+        expect(jsonRes.Data.Attempts).equals(925);
+        expect(jsonRes.Data.ExpiresAt).equals("2025-12-31T03:19:05");
+        expect(jsonRes.Data.VerifiedAt).equals("2025-08-18T18:59:48");
+
+    });
+    
+}

@@ -1,0 +1,71 @@
+
+meta {
+  name: Update Delivery partner
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/delivery-partners/{{DELIVERY_PARTNER_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "PartnerName": "Sherry Franecki",
+    "PartnerType": "Quas non accusantium.",
+    "Phone": "2132136307",
+    "Email": "Elise.Pacocha50@yahoo.com",
+    "VehicleType": "Reprehenderit culpa autem.",
+    "VehicleNo": "Dicta accusantium pariatur.",
+    "LicenseNo": "Hic blanditiis vitae.",
+    "CoverageAreas": "Repellendus quas quod.",
+    "Rating": 8228
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery partners updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('PartnerName');
+        expect(jsonRes.Data).to.have.property('PartnerType');
+        expect(jsonRes.Data).to.have.property('Phone');
+        expect(jsonRes.Data).to.have.property('Email');
+        expect(jsonRes.Data).to.have.property('VehicleType');
+        expect(jsonRes.Data).to.have.property('VehicleNo');
+        expect(jsonRes.Data).to.have.property('LicenseNo');
+        expect(jsonRes.Data).to.have.property('CoverageAreas');
+        expect(jsonRes.Data).to.have.property('Rating');
+
+        expect(jsonRes.Data.PartnerName).equals("Sherry Franecki");
+        expect(jsonRes.Data.PartnerType).equals("Quas non accusantium.");
+        expect(jsonRes.Data.Phone).equals("2132136307");
+        expect(jsonRes.Data.Email).equals("Elise.Pacocha50@yahoo.com");
+        expect(jsonRes.Data.VehicleType).equals("Reprehenderit culpa autem.");
+        expect(jsonRes.Data.VehicleNo).equals("Dicta accusantium pariatur.");
+        expect(jsonRes.Data.LicenseNo).equals("Hic blanditiis vitae.");
+        expect(jsonRes.Data.CoverageAreas).equals("Repellendus quas quod.");
+        expect(jsonRes.Data.Rating).equals(8228);
+
+    });
+    
+}

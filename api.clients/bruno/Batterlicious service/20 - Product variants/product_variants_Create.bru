@@ -1,0 +1,66 @@
+
+meta {
+  name: Create Product variants
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/product-variants
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "VariantName": "Jordan Parker",
+    "VariantType": "Mollitia consectetur itaque.",
+    "PriceAdjustments": "At vitae quia.",
+    "StockQuantity": 3933
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('PRODUCT_VARIANTS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Product variants created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VariantName');
+        expect(jsonRes.Data).to.have.property('VariantType');
+        expect(jsonRes.Data).to.have.property('PriceAdjustments');
+        expect(jsonRes.Data).to.have.property('StockQuantity');
+
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.VariantName).equals("Jordan Parker");
+        expect(jsonRes.Data.VariantType).equals("Mollitia consectetur itaque.");
+        expect(jsonRes.Data.PriceAdjustments).equals("At vitae quia.");
+        expect(jsonRes.Data.StockQuantity).equals(3933);
+
+    });
+    
+}

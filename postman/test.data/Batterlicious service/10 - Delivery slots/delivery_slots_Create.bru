@@ -1,0 +1,72 @@
+
+meta {
+  name: Create Delivery slots
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/delivery-slots
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "SlotDate": "2025-08-13T04:49:16",
+    "StartTime": "2026-02-06T01:57:18",
+    "EndTime": "2025-12-26T14:13:12",
+    "MaxOrders": 6482,
+    "CurrentOrders": 6805,
+    "IsAvailable": false,
+    "SlotName": "Darla Goyette"
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('DELIVERY_SLOTS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery slots created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('SlotDate');
+        expect(jsonRes.Data).to.have.property('StartTime');
+        expect(jsonRes.Data).to.have.property('EndTime');
+        expect(jsonRes.Data).to.have.property('MaxOrders');
+        expect(jsonRes.Data).to.have.property('CurrentOrders');
+        expect(jsonRes.Data).to.have.property('IsAvailable');
+        expect(jsonRes.Data).to.have.property('SlotName');
+
+        expect(jsonRes.Data.SlotDate).equals("2025-08-13T04:49:16");
+        expect(jsonRes.Data.StartTime).equals("2026-02-06T01:57:18");
+        expect(jsonRes.Data.EndTime).equals("2025-12-26T14:13:12");
+        expect(jsonRes.Data.MaxOrders).equals(6482);
+        expect(jsonRes.Data.CurrentOrders).equals(6805);
+        expect(jsonRes.Data.IsAvailable).equals(false);
+        expect(jsonRes.Data.SlotName).equals("Darla Goyette");
+
+    });
+    
+}

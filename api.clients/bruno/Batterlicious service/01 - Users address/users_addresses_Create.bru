@@ -1,0 +1,74 @@
+
+meta {
+  name: Create Users address
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/users-addresses
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UserId": "{{USER_ID}}",
+    "AddressType": "home",
+    "AddressLine1": "7661 Koelpin Unions, West Joshton, Netherlands Antilles",
+    "City": "New Zackside",
+    "PostalCode": "Deleniti ea fuga.",
+    "IsDefault": false,
+    "AddressLine2": "8614 Dora Unions, Port Holden, Sri Lanka",
+    "State": "Maine"
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('USERS_ADDRESS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Users addresses created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('AddressType');
+        expect(jsonRes.Data).to.have.property('AddressLine1');
+        expect(jsonRes.Data).to.have.property('City');
+        expect(jsonRes.Data).to.have.property('PostalCode');
+        expect(jsonRes.Data).to.have.property('IsDefault');
+        expect(jsonRes.Data).to.have.property('AddressLine2');
+        expect(jsonRes.Data).to.have.property('State');
+
+        expect(jsonRes.Data.AddressType).equals("home");
+        expect(jsonRes.Data.AddressLine1).equals("7661 Koelpin Unions, West Joshton, Netherlands Antilles");
+        expect(jsonRes.Data.City).equals("New Zackside");
+        expect(jsonRes.Data.PostalCode).equals("Deleniti ea fuga.");
+        expect(jsonRes.Data.IsDefault).equals(false);
+        expect(jsonRes.Data.AddressLine2).equals("8614 Dora Unions, Port Holden, Sri Lanka");
+        expect(jsonRes.Data.State).equals("Maine");
+
+    });
+    
+}

@@ -1,0 +1,56 @@
+
+meta {
+  name: Update Discount usage
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/discount-usages/{{DISCOUNT_USAGE_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "DiscountsId": "{{DISCOUNTS_ID}}",
+    "OrderId": "{{ORDER_ID}}",
+    "DiscountAmount": 5121.856,
+    "UsedAt": "2025-03-10T04:40:49"
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Discount usages updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('DiscountsId');
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('DiscountAmount');
+        expect(jsonRes.Data).to.have.property('UsedAt');
+
+        expect(jsonRes.Data.DiscountsId).equals('{{DISCOUNTS_ID}}');
+        expect(jsonRes.Data.OrderId).equals('{{ORDER_ID}}');
+        expect(jsonRes.Data.DiscountAmount).equals(5121.856);
+        expect(jsonRes.Data.UsedAt).equals("2025-03-10T04:40:49");
+
+    });
+    
+}

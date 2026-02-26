@@ -1,0 +1,74 @@
+
+meta {
+  name: Create Shoppingcart
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/shoppingcarts
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "VendorsId": "{{VENDORS_ID}}",
+    "ProductVariantsId": "{{PRODUCT_VARIANTS_ID}}",
+    "UserId": "{{USER_ID}}",
+    "Quantity": 4604,
+    "UnitPrice": 8700.128,
+    "SpecialInstructions": "Eveniet occaecati repudiandae.",
+    "AddedAt": "2025-10-01T10:25:19"
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('SHOPPINGCART_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Shoppingcarts created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('ProductVariantsId');
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('Quantity');
+        expect(jsonRes.Data).to.have.property('UnitPrice');
+        expect(jsonRes.Data).to.have.property('SpecialInstructions');
+        expect(jsonRes.Data).to.have.property('AddedAt');
+
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.ProductVariantsId).equals('{{PRODUCT_VARIANTS_ID}}');
+        expect(jsonRes.Data.Quantity).equals(4604);
+        expect(jsonRes.Data.UnitPrice).equals(8700.128);
+        expect(jsonRes.Data.SpecialInstructions).equals("Eveniet occaecati repudiandae.");
+        expect(jsonRes.Data.AddedAt).equals("2025-10-01T10:25:19");
+
+    });
+    
+}

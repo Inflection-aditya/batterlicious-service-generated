@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Product categories
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/product-categories/search?categoryName=Earum asperiores quo voluptas. Quod qui quod quibusdam blanditiis necessitatibus velit nihil. Tempore ipsa eos soluta. Corrupti culpa totam voluptates in.&categoryImage=Voluptatem non odio ducimus. Aut qui dolorem reprehenderit sint quia. Vero quis placeat assumenda. Corrupti quia ut quia tempora quam aspernatur asperiores. Nesciunt velit culpa quod ducimus et et aut id.&isActive=true
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Product categories records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

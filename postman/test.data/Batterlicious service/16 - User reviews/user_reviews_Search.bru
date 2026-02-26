@@ -1,0 +1,36 @@
+
+meta {
+  name: Search User reviews
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/user-reviews/search?userId=47fac418-da9a-d96a-610d-edf4932488ff&reviewType=Beatae enim rerum.&overallRating=9314&foodQualityRating=9353&packagingRating=7157&valueRating=9142&serviceRating=5811&reviewTitle=In optio omnis.&reviewText=Autem quas quidem quia delectus. Necessitatibus repellendus blanditiis et et ut voluptatibus consequatur voluptatem. Neque sunt consequatur consequatur minima quis. Qui sit consequatur harum. Ut similique reiciendis voluptatibus qui ipsum porro.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User reviews records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

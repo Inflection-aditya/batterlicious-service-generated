@@ -1,0 +1,61 @@
+
+meta {
+  name: Update User notification
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/user-notifications/{{USER_NOTIFICATION_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UserId": "{{USER_ID}}",
+    "NotificationType": "subscription",
+    "Title": "Laborum vel eligendi.",
+    "Message": "Ut quis tempora.",
+    "IsRead": true,
+    "IsPushSent": false
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User notifications updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('NotificationType');
+        expect(jsonRes.Data).to.have.property('Title');
+        expect(jsonRes.Data).to.have.property('Message');
+        expect(jsonRes.Data).to.have.property('IsRead');
+        expect(jsonRes.Data).to.have.property('IsPushSent');
+
+        expect(jsonRes.Data.NotificationType).equals("subscription");
+        expect(jsonRes.Data.Title).equals("Laborum vel eligendi.");
+        expect(jsonRes.Data.Message).equals("Ut quis tempora.");
+        expect(jsonRes.Data.IsRead).equals(true);
+        expect(jsonRes.Data.IsPushSent).equals(false);
+
+    });
+    
+}

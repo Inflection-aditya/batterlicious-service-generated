@@ -1,0 +1,66 @@
+
+meta {
+  name: Create Delivery charges
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/delivery-charges
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ServiceType": "Quia dolor placeat.",
+    "MinDistance": 3399,
+    "MaxDistance": 4828,
+    "BaseCharge": 5431.9385,
+    "PerKmCharge": 4815.032
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('DELIVERY_CHARGES_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery charges created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ServiceType');
+        expect(jsonRes.Data).to.have.property('MinDistance');
+        expect(jsonRes.Data).to.have.property('MaxDistance');
+        expect(jsonRes.Data).to.have.property('BaseCharge');
+        expect(jsonRes.Data).to.have.property('PerKmCharge');
+
+        expect(jsonRes.Data.ServiceType).equals("Quia dolor placeat.");
+        expect(jsonRes.Data.MinDistance).equals(3399);
+        expect(jsonRes.Data.MaxDistance).equals(4828);
+        expect(jsonRes.Data.BaseCharge).equals(5431.9385);
+        expect(jsonRes.Data.PerKmCharge).equals(4815.032);
+
+    });
+    
+}

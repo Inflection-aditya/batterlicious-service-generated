@@ -1,0 +1,78 @@
+
+meta {
+  name: Create Delivery partner
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/delivery-partners
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "PartnerName": "Gregg Dickens",
+    "PartnerType": "Est quis natus.",
+    "Phone": "8557969278",
+    "Email": "Madalyn5@yahoo.com",
+    "VehicleType": "Dolor nemo corporis.",
+    "VehicleNo": "Inventore laudantium accusantium.",
+    "LicenseNo": "Magnam et consequatur.",
+    "CoverageAreas": "Consequatur ullam ipsum.",
+    "Rating": 5574
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('DELIVERY_PARTNER_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery partners created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('PartnerName');
+        expect(jsonRes.Data).to.have.property('PartnerType');
+        expect(jsonRes.Data).to.have.property('Phone');
+        expect(jsonRes.Data).to.have.property('Email');
+        expect(jsonRes.Data).to.have.property('VehicleType');
+        expect(jsonRes.Data).to.have.property('VehicleNo');
+        expect(jsonRes.Data).to.have.property('LicenseNo');
+        expect(jsonRes.Data).to.have.property('CoverageAreas');
+        expect(jsonRes.Data).to.have.property('Rating');
+
+        expect(jsonRes.Data.PartnerName).equals("Gregg Dickens");
+        expect(jsonRes.Data.PartnerType).equals("Est quis natus.");
+        expect(jsonRes.Data.Phone).equals("8557969278");
+        expect(jsonRes.Data.Email).equals("Madalyn5@yahoo.com");
+        expect(jsonRes.Data.VehicleType).equals("Dolor nemo corporis.");
+        expect(jsonRes.Data.VehicleNo).equals("Inventore laudantium accusantium.");
+        expect(jsonRes.Data.LicenseNo).equals("Magnam et consequatur.");
+        expect(jsonRes.Data.CoverageAreas).equals("Consequatur ullam ipsum.");
+        expect(jsonRes.Data.Rating).equals(5574);
+
+    });
+    
+}

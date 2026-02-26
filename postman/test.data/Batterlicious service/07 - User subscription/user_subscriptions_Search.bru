@@ -1,0 +1,36 @@
+
+meta {
+  name: Search User subscription
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/user-subscriptions/search?userId=e85e0898-52f4-9996-e8c0-839e3d6c69a7&deliveryTime=2025-10-12T17:14:24&status=et&startDate=2026-02-04T03:45:21&endDate=Quo quia inventore.&subscriptionName=Est facilis temporibus.&totalAmount=7962.8853
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User subscriptions records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

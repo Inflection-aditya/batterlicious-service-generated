@@ -1,0 +1,59 @@
+
+meta {
+  name: Update Order history
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/order-histories/{{ORDER_HISTORY_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "OrderId": "{{ORDER_ID}}",
+    "Status": "Laudantium tenetur voluptas.",
+    "PreviousStatus": "Aspernatur facere voluptatem.",
+    "StatusNote": "Voluptas expedita voluptatum.",
+    "UpdatedBy": "Quibusdam omnis dolorem."
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Order histories updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('Status');
+        expect(jsonRes.Data).to.have.property('PreviousStatus');
+        expect(jsonRes.Data).to.have.property('StatusNote');
+        expect(jsonRes.Data).to.have.property('UpdatedBy');
+
+        expect(jsonRes.Data.OrderId).equals('{{ORDER_ID}}');
+        expect(jsonRes.Data.Status).equals("Laudantium tenetur voluptas.");
+        expect(jsonRes.Data.PreviousStatus).equals("Aspernatur facere voluptatem.");
+        expect(jsonRes.Data.StatusNote).equals("Voluptas expedita voluptatum.");
+        expect(jsonRes.Data.UpdatedBy).equals("Quibusdam omnis dolorem.");
+
+    });
+    
+}

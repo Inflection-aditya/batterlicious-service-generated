@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Delivery partner
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/delivery-partners/search?partnerName=Aut qui voluptate.&partnerType=Delectus accusamus quos.&phone=Repudiandae dolores atque.&email=Id error voluptatibus.&vehicleType=Qui reiciendis aut.&vehicleNo=Rerum rerum non.&licenseNo=Nemo eum neque.&coverageAreas=Et maxime officia.&rating=7129
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery partners records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

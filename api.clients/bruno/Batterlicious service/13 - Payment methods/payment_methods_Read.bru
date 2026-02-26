@@ -1,0 +1,42 @@
+
+meta {
+  name: Read Payment methods
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/payment-methods/{{PAYMENT_METHODS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Payment methods retrieved successfully', function () {
+        var jsonRes = res.getBody();
+        
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('MethodType');
+        expect(jsonRes.Data).to.have.property('MethodName');
+        expect(jsonRes.Data).to.have.property('IsDefualt');
+        expect(jsonRes.Data).to.have.property('IsActive');
+
+
+    });
+    
+}

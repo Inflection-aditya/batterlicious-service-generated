@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Vendors
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/vendors/search?businessName=Sapiente omnis eaque.&businessType=Qui et a.&description=Nemo fugit ipsam.&logo=Sequi distinctio fugiat.&contactPhone=Unde enim quo.&contactEmail=Sequi ipsam aperiam.&openingHours=Impedit doloremque reiciendis.&rating=6639
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Vendors records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

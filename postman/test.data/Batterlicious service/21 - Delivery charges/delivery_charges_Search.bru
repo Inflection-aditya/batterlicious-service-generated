@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Delivery charges
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/delivery-charges/search?serviceType=Sit aut cumque.&minDistance=488&maxDistance=5060&baseCharge=9535.735&perKmCharge=8678.056
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery charges records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

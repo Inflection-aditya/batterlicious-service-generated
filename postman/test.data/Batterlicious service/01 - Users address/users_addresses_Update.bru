@@ -1,0 +1,67 @@
+
+meta {
+  name: Update Users address
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/users-addresses/{{USERS_ADDRESS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UserId": "{{USER_ID}}",
+    "AddressType": "other",
+    "AddressLine1": "6407 Glenda Bypass, Port Mathewfurt, Ireland",
+    "City": "Effertztown",
+    "PostalCode": "Ea adipisci id.",
+    "IsDefault": false,
+    "AddressLine2": "8268 Blanda Row, West Jaleel, Denmark",
+    "State": "Colorado"
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Users addresses updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('AddressType');
+        expect(jsonRes.Data).to.have.property('AddressLine1');
+        expect(jsonRes.Data).to.have.property('City');
+        expect(jsonRes.Data).to.have.property('PostalCode');
+        expect(jsonRes.Data).to.have.property('IsDefault');
+        expect(jsonRes.Data).to.have.property('AddressLine2');
+        expect(jsonRes.Data).to.have.property('State');
+
+        expect(jsonRes.Data.AddressType).equals("other");
+        expect(jsonRes.Data.AddressLine1).equals("6407 Glenda Bypass, Port Mathewfurt, Ireland");
+        expect(jsonRes.Data.City).equals("Effertztown");
+        expect(jsonRes.Data.PostalCode).equals("Ea adipisci id.");
+        expect(jsonRes.Data.IsDefault).equals(false);
+        expect(jsonRes.Data.AddressLine2).equals("8268 Blanda Row, West Jaleel, Denmark");
+        expect(jsonRes.Data.State).equals("Colorado");
+
+    });
+    
+}

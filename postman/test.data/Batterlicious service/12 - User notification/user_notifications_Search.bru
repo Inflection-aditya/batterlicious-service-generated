@@ -1,0 +1,36 @@
+
+meta {
+  name: Search User notification
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/user-notifications/search?userId=12935a8f-4105-171a-bbc0-a8f734fd7bdf&notificationType=et&title=Reprehenderit ad quia.&message=Ut ullam velit.&isRead=false&isPushSent=false
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User notifications records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

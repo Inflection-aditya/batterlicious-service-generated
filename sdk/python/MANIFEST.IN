@@ -1,0 +1,28 @@
+﻿include src/batterlicious_test/*.py  # Include all Python files in the batterlicious_test folder
+include src/common/*.py
+include src/tests/*.py      # Include all Python files in the test folder
+include src/batterlicious_test/api/users_addresses/*.py
+include src/batterlicious_test/api/product_categories/*.py
+include src/batterlicious_test/api/products/*.py
+include src/batterlicious_test/api/shoppingcarts/*.py
+include src/batterlicious_test/api/orders/*.py
+include src/batterlicious_test/api/order_items/*.py
+include src/batterlicious_test/api/user_subscriptions/*.py
+include src/batterlicious_test/api/user_wallets/*.py
+include src/batterlicious_test/api/wallet_transactions/*.py
+include src/batterlicious_test/api/delivery_slots/*.py
+include src/batterlicious_test/api/order_delivery_slots/*.py
+include src/batterlicious_test/api/user_notifications/*.py
+include src/batterlicious_test/api/payment_methods/*.py
+include src/batterlicious_test/api/otp_verifications/*.py
+include src/batterlicious_test/api/order_histories/*.py
+include src/batterlicious_test/api/user_reviews/*.py
+include src/batterlicious_test/api/subscription_plans/*.py
+include src/batterlicious_test/api/vendors/*.py
+include src/batterlicious_test/api/delivery_partners/*.py
+include src/batterlicious_test/api/product_variants/*.py
+include src/batterlicious_test/api/delivery_charges/*.py
+include src/batterlicious_test/api/inventories/*.py
+include src/batterlicious_test/api/discounts/*.py
+include src/batterlicious_test/api/discount_usages/*.py
+

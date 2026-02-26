@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Order
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/orders/search?userId=41c400fc-0597-3eb0-0c21-00ac504ccb22&orderNumber=Dolor qui recusandae.&deliveryAddressId=20faa0b1-f595-338f-48e3-f85c1db5c051&orderStatus=sed&paymentMethod=ipsam&deliveryCharges=7782.671&totalAmount=3783.1436&paymentStatus=quam&taxAmount=1035.604&discountAmount=9151.42&subTotal=9323.365&estimateddeliveryTime=2025-05-11T19:36:27&actualDeliveryTime=2025-12-07T06:58:04&cancellationReason=Voluptatibus magni omnis.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Orders records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

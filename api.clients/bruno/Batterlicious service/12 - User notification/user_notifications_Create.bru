@@ -1,0 +1,68 @@
+
+meta {
+  name: Create User notification
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/user-notifications
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UserId": "{{USER_ID}}",
+    "NotificationType": "promotion",
+    "Title": "Explicabo expedita sed.",
+    "Message": "Dolorem ut temporibus.",
+    "IsRead": true,
+    "IsPushSent": false
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('USER_NOTIFICATION_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User notifications created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('NotificationType');
+        expect(jsonRes.Data).to.have.property('Title');
+        expect(jsonRes.Data).to.have.property('Message');
+        expect(jsonRes.Data).to.have.property('IsRead');
+        expect(jsonRes.Data).to.have.property('IsPushSent');
+
+        expect(jsonRes.Data.NotificationType).equals("promotion");
+        expect(jsonRes.Data.Title).equals("Explicabo expedita sed.");
+        expect(jsonRes.Data.Message).equals("Dolorem ut temporibus.");
+        expect(jsonRes.Data.IsRead).equals(true);
+        expect(jsonRes.Data.IsPushSent).equals(false);
+
+    });
+    
+}

@@ -1,0 +1,63 @@
+
+meta {
+  name: Create Discount usage
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/discount-usages
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "DiscountsId": "{{DISCOUNTS_ID}}",
+    "OrderId": "{{ORDER_ID}}",
+    "DiscountAmount": 2378.704,
+    "UsedAt": "2025-10-17T17:53:08"
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('DISCOUNT_USAGE_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Discount usages created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('DiscountsId');
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('DiscountAmount');
+        expect(jsonRes.Data).to.have.property('UsedAt');
+
+        expect(jsonRes.Data.DiscountsId).equals('{{DISCOUNTS_ID}}');
+        expect(jsonRes.Data.OrderId).equals('{{ORDER_ID}}');
+        expect(jsonRes.Data.DiscountAmount).equals(2378.704);
+        expect(jsonRes.Data.UsedAt).equals("2025-10-17T17:53:08");
+
+    });
+    
+}

@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Order
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/orders/search?userId=bb5a0380-6422-10d4-8871-dcd60c707de6&orderNumber=Ratione cumque quisquam.&deliveryAddressId=2ae74cc8-8daf-f99e-5169-81724a6aaa76&orderStatus=quis&paymentMethod=dolorum&deliveryCharges=400.4306&totalAmount=5779.108&paymentStatus=odio&taxAmount=8879.696&discountAmount=5745.201&subTotal=3853.6038&estimateddeliveryTime=2025-05-04T07:57:15&actualDeliveryTime=2025-11-22T22:21:20&cancellationReason=Labore omnis excepturi.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Orders records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

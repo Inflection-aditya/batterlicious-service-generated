@@ -1,0 +1,89 @@
+
+meta {
+  name: Create User reviews
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/user-reviews
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "VendorsId": "{{VENDORS_ID}}",
+    "DeliveryPartnerId": "{{DELIVERY_PARTNER_ID}}",
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "OrderId": "{{ORDER_ID}}",
+    "UserId": "{{USER_ID}}",
+    "ReviewType": "Autem rem ut.",
+    "OverallRating": 3006,
+    "FoodQualityRating": 7277,
+    "PackagingRating": 2165,
+    "ValueRating": 9625,
+    "ServiceRating": 1554,
+    "ReviewTitle": "Ut fugit dolorum.",
+    "ReviewText": "Autem aut fuga magni corporis magni non. Minima doloremque iste consectetur et enim vel. Magnam iste saepe. Minima laudantium animi voluptatem ipsam ea odio laborum. Consequatur et error quas sed illo."
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('USER_REVIEWS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User reviews created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('DeliveryPartnerId');
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('ReviewType');
+        expect(jsonRes.Data).to.have.property('OverallRating');
+        expect(jsonRes.Data).to.have.property('FoodQualityRating');
+        expect(jsonRes.Data).to.have.property('PackagingRating');
+        expect(jsonRes.Data).to.have.property('ValueRating');
+        expect(jsonRes.Data).to.have.property('ServiceRating');
+        expect(jsonRes.Data).to.have.property('ReviewTitle');
+        expect(jsonRes.Data).to.have.property('ReviewText');
+
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.DeliveryPartnerId).equals('{{DELIVERY_PARTNER_ID}}');
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.OrderId).equals('{{ORDER_ID}}');
+        expect(jsonRes.Data.ReviewType).equals("Autem rem ut.");
+        expect(jsonRes.Data.OverallRating).equals(3006);
+        expect(jsonRes.Data.FoodQualityRating).equals(7277);
+        expect(jsonRes.Data.PackagingRating).equals(2165);
+        expect(jsonRes.Data.ValueRating).equals(9625);
+        expect(jsonRes.Data.ServiceRating).equals(1554);
+        expect(jsonRes.Data.ReviewTitle).equals("Ut fugit dolorum.");
+        expect(jsonRes.Data.ReviewText).equals("Autem aut fuga magni corporis magni non. Minima doloremque iste consectetur et enim vel. Magnam iste saepe. Minima laudantium animi voluptatem ipsam ea odio laborum. Consequatur et error quas sed illo.");
+
+    });
+    
+}
