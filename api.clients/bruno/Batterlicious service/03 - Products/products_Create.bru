@@ -1,0 +1,84 @@
+
+meta {
+  name: Create Products
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/products
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductcategoriesId": "{{PRODUCT_CATEGORIES_ID}}",
+    "VendorsId": "{{VENDORS_ID}}",
+    "ProductName": "Pedro Schulist",
+    "ProductDescription": "iusto sit",
+    "ProductImage": "Dolor sint voluptates nesciunt. Hic mollitia perspiciatis. Nulla illo ut et enim. Eius voluptas ut. Rem quia et porro facere. Minus quam suscipit dicta ut itaque accusamus quasi alias maiores.",
+    "Price": 8182.2124,
+    "IsAvailable": false,
+    "ProductType": "Dolor sint modi.",
+    "Quantity": 5199,
+    "Weight": 6684.7764,
+    "FinalPrice": 3423.011
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('PRODUCTS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Products created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductcategoriesId');
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('ProductName');
+        expect(jsonRes.Data).to.have.property('ProductDescription');
+        expect(jsonRes.Data).to.have.property('ProductImage');
+        expect(jsonRes.Data).to.have.property('Price');
+        expect(jsonRes.Data).to.have.property('IsAvailable');
+        expect(jsonRes.Data).to.have.property('ProductType');
+        expect(jsonRes.Data).to.have.property('Quantity');
+        expect(jsonRes.Data).to.have.property('Weight');
+        expect(jsonRes.Data).to.have.property('FinalPrice');
+
+        expect(jsonRes.Data.ProductcategoriesId).equals('{{PRODUCT_CATEGORIES_ID}}');
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.ProductName).equals("Pedro Schulist");
+        expect(jsonRes.Data.ProductDescription).equals("iusto sit");
+        expect(jsonRes.Data.ProductImage).equals("Dolor sint voluptates nesciunt. Hic mollitia perspiciatis. Nulla illo ut et enim. Eius voluptas ut. Rem quia et porro facere. Minus quam suscipit dicta ut itaque accusamus quasi alias maiores.");
+        expect(jsonRes.Data.Price).equals(8182.2124);
+        expect(jsonRes.Data.IsAvailable).equals(false);
+        expect(jsonRes.Data.ProductType).equals("Dolor sint modi.");
+        expect(jsonRes.Data.Quantity).equals(5199);
+        expect(jsonRes.Data.Weight).equals(6684.7764);
+        expect(jsonRes.Data.FinalPrice).equals(3423.011);
+
+    });
+    
+}

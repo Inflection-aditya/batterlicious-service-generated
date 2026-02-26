@@ -1,0 +1,42 @@
+
+meta {
+  name: Read Product variants
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/product-variants/{{PRODUCT_VARIANTS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Product variants retrieved successfully', function () {
+        var jsonRes = res.getBody();
+        
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VariantName');
+        expect(jsonRes.Data).to.have.property('VariantType');
+        expect(jsonRes.Data).to.have.property('PriceAdjustments');
+        expect(jsonRes.Data).to.have.property('StockQuantity');
+
+
+    });
+    
+}

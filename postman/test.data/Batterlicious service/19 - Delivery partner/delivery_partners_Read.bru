@@ -1,0 +1,46 @@
+
+meta {
+  name: Read Delivery partner
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/delivery-partners/{{DELIVERY_PARTNER_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Delivery partners retrieved successfully', function () {
+        var jsonRes = res.getBody();
+        
+        expect(jsonRes.Data).to.have.property('PartnerName');
+        expect(jsonRes.Data).to.have.property('PartnerType');
+        expect(jsonRes.Data).to.have.property('Phone');
+        expect(jsonRes.Data).to.have.property('Email');
+        expect(jsonRes.Data).to.have.property('VehicleType');
+        expect(jsonRes.Data).to.have.property('VehicleNo');
+        expect(jsonRes.Data).to.have.property('LicenseNo');
+        expect(jsonRes.Data).to.have.property('CoverageAreas');
+        expect(jsonRes.Data).to.have.property('Rating');
+
+
+    });
+    
+}

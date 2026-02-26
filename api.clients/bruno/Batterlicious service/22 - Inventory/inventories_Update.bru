@@ -1,0 +1,68 @@
+
+meta {
+  name: Update Inventory
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/inventories/{{INVENTORY_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "ProductsId": "{{PRODUCTS_ID}}",
+    "ProductVariantsId": "{{PRODUCT_VARIANTS_ID}}",
+    "ChangeType": "StockOut",
+    "QuantityChange": 6504,
+    "QuantityBefore": 9766,
+    "QuantityAfter": 1033,
+    "ReferenceType": "Purchase",
+    "Notes": "Perspiciatis nobis molestias."
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Inventories updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('ProductVariantsId');
+        expect(jsonRes.Data).to.have.property('ChangeType');
+        expect(jsonRes.Data).to.have.property('QuantityChange');
+        expect(jsonRes.Data).to.have.property('QuantityBefore');
+        expect(jsonRes.Data).to.have.property('QuantityAfter');
+        expect(jsonRes.Data).to.have.property('ReferenceType');
+        expect(jsonRes.Data).to.have.property('Notes');
+
+        expect(jsonRes.Data.ProductsId).equals('{{PRODUCTS_ID}}');
+        expect(jsonRes.Data.ProductVariantsId).equals('{{PRODUCT_VARIANTS_ID}}');
+        expect(jsonRes.Data.ChangeType).equals("StockOut");
+        expect(jsonRes.Data.QuantityChange).equals(6504);
+        expect(jsonRes.Data.QuantityBefore).equals(9766);
+        expect(jsonRes.Data.QuantityAfter).equals(1033);
+        expect(jsonRes.Data.ReferenceType).equals("Purchase");
+        expect(jsonRes.Data.Notes).equals("Perspiciatis nobis molestias.");
+
+    });
+    
+}

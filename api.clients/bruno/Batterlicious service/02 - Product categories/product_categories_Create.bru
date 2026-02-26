@@ -1,0 +1,60 @@
+
+meta {
+  name: Create Product categories
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/product-categories
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "CategoryName": "Gregg Nolan",
+    "CategoryImage": "Quis minima ab iste dolores autem voluptatem. Quam ab facere et aut voluptatum rerum tempore velit iusto. Quae sint eaque. Maiores quo enim molestiae est.",
+    "IsActive": true
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('PRODUCT_CATEGORIES_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Product categories created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('CategoryName');
+        expect(jsonRes.Data).to.have.property('CategoryImage');
+        expect(jsonRes.Data).to.have.property('IsActive');
+
+        expect(jsonRes.Data.CategoryName).equals("Gregg Nolan");
+        expect(jsonRes.Data.CategoryImage).equals("Quis minima ab iste dolores autem voluptatem. Quam ab facere et aut voluptatum rerum tempore velit iusto. Quae sint eaque. Maiores quo enim molestiae est.");
+        expect(jsonRes.Data.IsActive).equals(true);
+
+    });
+    
+}

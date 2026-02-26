@@ -1,0 +1,36 @@
+
+meta {
+  name: Search User subscription
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/user-subscriptions/search?userId=d4229068-5f85-f5c1-2601-cb042a077e45&deliveryTime=2026-02-06T11:36:17&status=nemo&startDate=2025-10-08T04:15:18&endDate=Itaque ducimus tempora.&subscriptionName=Inventore aliquid voluptatem.&totalAmount=2105.9932
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User subscriptions records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

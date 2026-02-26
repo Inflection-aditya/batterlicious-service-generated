@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Shoppingcart
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/shoppingcarts/search?userId=6eb763e7-b6dd-bd93-eff0-1e9996aec61f&quantity=8577&unitPrice=4025.7961&specialInstructions=Consequatur sit qui.&addedAt=2025-12-24T20:06:46
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Shoppingcarts records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

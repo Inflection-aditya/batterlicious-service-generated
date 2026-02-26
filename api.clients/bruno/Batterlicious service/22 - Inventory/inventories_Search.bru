@@ -1,0 +1,36 @@
+
+meta {
+  name: Search Inventory
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/inventories/search?changeType=perferendis&quantityChange=5982&quantityBefore=5280&quantityAfter=111&referenceType=quod&notes=Sit ea dignissimos.
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Inventories records retrieved successfully', function () {
+         var jsonRes = res.getBody();
+          expect(jsonRes.Data).to.have.property('Items');
+          expect(jsonRes.Data.Items.length).to.be.at.least(0);
+    });
+    
+}

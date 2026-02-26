@@ -1,0 +1,66 @@
+
+meta {
+  name: Create Subscription plan
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/subscription-plans
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "PlanName": "Gene Schamberger",
+    "Description": "libero iste",
+    "Duration": 2369,
+    "PricePerDay": 8388.625,
+    "TotalPrice": 3243.5046
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('SUBSCRIPTION_PLAN_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Subscription plans created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('PlanName');
+        expect(jsonRes.Data).to.have.property('Description');
+        expect(jsonRes.Data).to.have.property('Duration');
+        expect(jsonRes.Data).to.have.property('PricePerDay');
+        expect(jsonRes.Data).to.have.property('TotalPrice');
+
+        expect(jsonRes.Data.PlanName).equals("Gene Schamberger");
+        expect(jsonRes.Data.Description).equals("libero iste");
+        expect(jsonRes.Data.Duration).equals(2369);
+        expect(jsonRes.Data.PricePerDay).equals(8388.625);
+        expect(jsonRes.Data.TotalPrice).equals(3243.5046);
+
+    });
+    
+}

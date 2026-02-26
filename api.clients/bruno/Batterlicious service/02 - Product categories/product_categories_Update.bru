@@ -1,0 +1,53 @@
+
+meta {
+  name: Update Product categories
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/product-categories/{{PRODUCT_CATEGORIES_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "CategoryName": "Jay Carter",
+    "CategoryImage": "Dignissimos quos et esse in. Iste possimus eaque rem enim eos eos. Ipsam voluptatem sit modi omnis deserunt repellendus eius rem. Sunt eum omnis eligendi. Ut repellendus dignissimos at perspiciatis dignissimos rerum quis corrupti dolorem.",
+    "IsActive": true
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Product categories updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('CategoryName');
+        expect(jsonRes.Data).to.have.property('CategoryImage');
+        expect(jsonRes.Data).to.have.property('IsActive');
+
+        expect(jsonRes.Data.CategoryName).equals("Jay Carter");
+        expect(jsonRes.Data.CategoryImage).equals("Dignissimos quos et esse in. Iste possimus eaque rem enim eos eos. Ipsam voluptatem sit modi omnis deserunt repellendus eius rem. Sunt eum omnis eligendi. Ut repellendus dignissimos at perspiciatis dignissimos rerum quis corrupti dolorem.");
+        expect(jsonRes.Data.IsActive).equals(true);
+
+    });
+    
+}

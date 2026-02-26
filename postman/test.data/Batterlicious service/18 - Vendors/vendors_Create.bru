@@ -1,0 +1,78 @@
+
+meta {
+  name: Create Vendors
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/vendors
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "UsersAddressId": "{{USERS_ADDRESS_ID}}",
+    "BusinessName": "Dave Quitzon",
+    "BusinessType": "Harum earum voluptas.",
+    "Description": "dolores eos",
+    "Logo": "Assumenda eos assumenda.",
+    "ContactPhone": "0195299253",
+    "ContactEmail": "Stephon.Walter34@yahoo.com",
+    "OpeningHours": "Pariatur quam ea.",
+    "Rating": 7113
+  }
+}
+
+tests {
+
+    try {
+        var respData = res.getBody();
+        bru.setEnvVar('VENDORS_ID', respData.Data.id);
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(201);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Vendors created successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('UsersAddressId');
+        expect(jsonRes.Data).to.have.property('BusinessName');
+        expect(jsonRes.Data).to.have.property('BusinessType');
+        expect(jsonRes.Data).to.have.property('Description');
+        expect(jsonRes.Data).to.have.property('Logo');
+        expect(jsonRes.Data).to.have.property('ContactPhone');
+        expect(jsonRes.Data).to.have.property('ContactEmail');
+        expect(jsonRes.Data).to.have.property('OpeningHours');
+        expect(jsonRes.Data).to.have.property('Rating');
+
+        expect(jsonRes.Data.UsersAddressId).equals('{{USERS_ADDRESS_ID}}');
+        expect(jsonRes.Data.BusinessName).equals("Dave Quitzon");
+        expect(jsonRes.Data.BusinessType).equals("Harum earum voluptas.");
+        expect(jsonRes.Data.Description).equals("dolores eos");
+        expect(jsonRes.Data.Logo).equals("Assumenda eos assumenda.");
+        expect(jsonRes.Data.ContactPhone).equals("0195299253");
+        expect(jsonRes.Data.ContactEmail).equals("Stephon.Walter34@yahoo.com");
+        expect(jsonRes.Data.OpeningHours).equals("Pariatur quam ea.");
+        expect(jsonRes.Data.Rating).equals(7113);
+
+    });
+    
+}

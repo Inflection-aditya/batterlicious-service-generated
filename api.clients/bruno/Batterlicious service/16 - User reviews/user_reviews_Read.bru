@@ -1,0 +1,50 @@
+
+meta {
+  name: Read User reviews
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/user-reviews/{{USER_REVIEWS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('User reviews retrieved successfully', function () {
+        var jsonRes = res.getBody();
+        
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('DeliveryPartnerId');
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('OrderId');
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('ReviewType');
+        expect(jsonRes.Data).to.have.property('OverallRating');
+        expect(jsonRes.Data).to.have.property('FoodQualityRating');
+        expect(jsonRes.Data).to.have.property('PackagingRating');
+        expect(jsonRes.Data).to.have.property('ValueRating');
+        expect(jsonRes.Data).to.have.property('ServiceRating');
+        expect(jsonRes.Data).to.have.property('ReviewTitle');
+        expect(jsonRes.Data).to.have.property('ReviewText');
+
+
+    });
+    
+}

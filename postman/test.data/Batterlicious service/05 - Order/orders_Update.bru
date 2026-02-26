@@ -1,0 +1,93 @@
+
+meta {
+  name: Update Order
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{BASE_URL}}/orders/{{ORDER_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+body:json {
+{
+    "VendorsId": "{{VENDORS_ID}}",
+    "DeliveryPartnerId": "{{DELIVERY_PARTNER_ID}}",
+    "DiscountsId": "{{DISCOUNTS_ID}}",
+    "UserId": "{{USER_ID}}",
+    "OrderNumber": "Consectetur aut blanditiis.",
+    "DeliveryAddressId": "{{DELIVERY_ADDRESS_ID}}",
+    "OrderStatus": "Confirmed",
+    "PaymentMethod": "cash",
+    "DeliveryCharges": 1314.76,
+    "TotalAmount": 3596.9363,
+    "PaymentStatus": "pending",
+    "TaxAmount": 8962.73,
+    "DiscountAmount": 1648.002,
+    "SubTotal": 7642.9937,
+    "EstimateddeliveryTime": "2025-09-12T22:10:48",
+    "ActualDeliveryTime": "2025-12-06T07:55:26",
+    "CancellationReason": "Fuga quis quis."
+  }
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Orders updated successfully', function () {
+        var jsonRes = res.getBody();
+
+        expect(jsonRes.Data).to.have.property('id');
+        
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('DeliveryPartnerId');
+        expect(jsonRes.Data).to.have.property('DiscountsId');
+        expect(jsonRes.Data).to.have.property('UserId');
+        expect(jsonRes.Data).to.have.property('OrderNumber');
+        expect(jsonRes.Data).to.have.property('DeliveryAddressId');
+        expect(jsonRes.Data).to.have.property('OrderStatus');
+        expect(jsonRes.Data).to.have.property('PaymentMethod');
+        expect(jsonRes.Data).to.have.property('DeliveryCharges');
+        expect(jsonRes.Data).to.have.property('TotalAmount');
+        expect(jsonRes.Data).to.have.property('PaymentStatus');
+        expect(jsonRes.Data).to.have.property('TaxAmount');
+        expect(jsonRes.Data).to.have.property('DiscountAmount');
+        expect(jsonRes.Data).to.have.property('SubTotal');
+        expect(jsonRes.Data).to.have.property('EstimateddeliveryTime');
+        expect(jsonRes.Data).to.have.property('ActualDeliveryTime');
+        expect(jsonRes.Data).to.have.property('CancellationReason');
+
+        expect(jsonRes.Data.VendorsId).equals('{{VENDORS_ID}}');
+        expect(jsonRes.Data.DeliveryPartnerId).equals('{{DELIVERY_PARTNER_ID}}');
+        expect(jsonRes.Data.DiscountsId).equals('{{DISCOUNTS_ID}}');
+        expect(jsonRes.Data.OrderNumber).equals("Consectetur aut blanditiis.");
+        expect(jsonRes.Data.OrderStatus).equals("Confirmed");
+        expect(jsonRes.Data.PaymentMethod).equals("cash");
+        expect(jsonRes.Data.DeliveryCharges).equals(1314.76);
+        expect(jsonRes.Data.TotalAmount).equals(3596.9363);
+        expect(jsonRes.Data.PaymentStatus).equals("pending");
+        expect(jsonRes.Data.TaxAmount).equals(8962.73);
+        expect(jsonRes.Data.DiscountAmount).equals(1648.002);
+        expect(jsonRes.Data.SubTotal).equals(7642.9937);
+        expect(jsonRes.Data.EstimateddeliveryTime).equals("2025-09-12T22:10:48");
+        expect(jsonRes.Data.ActualDeliveryTime).equals("2025-12-06T07:55:26");
+        expect(jsonRes.Data.CancellationReason).equals("Fuga quis quis.");
+
+    });
+    
+}

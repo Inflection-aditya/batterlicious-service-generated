@@ -1,0 +1,50 @@
+
+meta {
+  name: Read Discounts
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/discounts/{{DISCOUNTS_ID}}
+  body: json
+  auth: none
+}
+
+
+headers {
+  x-api-key: {{API_KEY}}
+  x-api-secret: {{API_SECRET}}
+  content-type: application/json
+  Authorization: Bearer {{USER_ACCESS_TOKEN}}
+}
+
+tests {
+
+    test('Request is successfully', function () {
+        expect(res.getStatus()).to.equal(200);
+        var jsonRes = res.getBody();
+        expect(jsonRes.Status).to.eql('success');
+    });
+
+    test('Discounts retrieved successfully', function () {
+        var jsonRes = res.getBody();
+        
+        expect(jsonRes.Data).to.have.property('ProductCategoriesId');
+        expect(jsonRes.Data).to.have.property('ProductsId');
+        expect(jsonRes.Data).to.have.property('VendorsId');
+        expect(jsonRes.Data).to.have.property('DiscountName');
+        expect(jsonRes.Data).to.have.property('DiscountType');
+        expect(jsonRes.Data).to.have.property('DiscountValue');
+        expect(jsonRes.Data).to.have.property('MaxDiscountAmount');
+        expect(jsonRes.Data).to.have.property('MinPurchaseAmount');
+        expect(jsonRes.Data).to.have.property('ApplicableTo');
+        expect(jsonRes.Data).to.have.property('CounponCode');
+        expect(jsonRes.Data).to.have.property('UsageLimit');
+        expect(jsonRes.Data).to.have.property('ValidFrom');
+        expect(jsonRes.Data).to.have.property('ValidTo');
+
+
+    });
+    
+}
